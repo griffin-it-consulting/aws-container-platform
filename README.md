@@ -18,28 +18,6 @@ A buyer-operated Amazon ECS Fargate platform for APIs, web applications and work
 
 **Delivery status:** implemented runtime infrastructure and local tooling. Six Checkov findings and live AWS acceptance remain open. [Validation and limitations](VALIDATION.md)
 
-## Business value
-
-For SaaS teams, application owners and cloud consultants who want a repeatable ECS Fargate runtime for their own containers. The platform separates application releases from shared infrastructure and persistent data ownership.
-
-| Team need | Delivered mechanism | Practical value |
-| --- | --- | --- |
-| A common runtime for multiple applications | One configuration contract with independent service settings | Review routing, sizing and release inputs consistently. |
-| Controlled container changes | Immutable image digests, rolling updates and circuit-breaker configuration | Make the intended application revision explicit in delivery and recovery. |
-| Adaptation to an existing AWS estate | Managed or external networking, registry and data references | Define which resources the platform creates and which the buyer retains. |
-
-Teams bring their own application image. Production sizing, availability, security acceptance and operational ownership are established for each customer environment.
-
-### How much capacity does this configuration reserve?
-
-The sample API reserves one task, 256 CPU units and 512 MiB. The report separates minimum, desired and maximum capacity by service and across the stack. It excludes temporary rollout overlap, observed utilization and pricing.
-
-**Run locally** · Python 3.10–3.14 with [requirements.txt](requirements.txt) · [Implementation](container_platform/capacity.py) · [Tests](tests/test_capacity.py)
-
-```sh
-python -m container_platform capacity --config config/platform.example.yaml
-```
-
 ## Architecture
 
 ![High-level AWS architecture with private Fargate, a controlled delivery plane and optional data](architecture/diagrams/high-level.png)
@@ -47,26 +25,6 @@ python -m container_platform capacity --config config/platform.example.yaml
 Route 53 resolves the optional hostname. ACM supplies the ALB listener certificate, and an optional regional WAF ACL attaches to the ALB. ECS tasks run in private application subnets. Optional RDS and EFS use isolated data subnets. GitHub Actions belongs to the delivery plane.
 
 [12 architecture diagrams](architecture/diagrams/README.md) · [Architecture decisions](ARCHITECTURE-DECISIONS.md) · [Threat model](architecture/threat-model/README.md)
-
-## Capabilities
-
-- **Private networking.** Multi-AZ VPC or buyer-provided subnet IDs, with endpoints, zonal NAT or existing egress. The task ENIs remain private.
-- **Container delivery.** Managed or external registries, Linux X86_64 and ARM64 workload settings, independent services, digest pinning, rolling deployments and circuit breaker.
-- **Routing.** Optional internal or internet-facing ALB, HTTPS through ACM, host and path rules, IP target groups, opt-in Route 53 and WAF association.
-- **Storage.** Optional RDS PostgreSQL and EFS with separate Terraform state, encryption and AWS Backup integration.
-- **Operations.** Separate execution and task roles, OIDC with buyer-owned policies, CloudWatch telemetry, autoscaling and verified-digest rollback.
-
-The implementation uses Python, Terraform, GitHub Actions, Docker, Trivy, Checkov, Gitleaks, TFLint and Syft. [Versions and hashes](versions.lock) · [Terraform engineering](terraform/README.md)
-
-## Profiles and integration
-
-| Profile | Default shape | Intended use |
-| --- | --- | --- |
-| Starter | One service with one task, rolling updates, optional routes | Initial application with a small footprint |
-| Professional | Multiservice configuration, per-service scaling and opt-in HTTPS/data | SaaS and production teams |
-| Enterprise | Shared core, longer log retention, independent environment states and governance options | Multiple controlled environments |
-
-All profiles start in Development Mode. Cost-bearing services are selected explicitly. The four integration modes are standalone, customer infrastructure, AWS Secure Cloud Foundation outputs and AWS DevSecOps Platform release digests. [Configuration and ownership](docs/CONFIGURATION.md) · [Costs](COST-ESTIMATION.md)
 
 ## Quick start
 
@@ -90,15 +48,47 @@ bash scripts/install.sh
 
 [Full quick start](QUICKSTART.md) · [Bring your own container](docs/CONFIGURATION.md#bring-your-own-container) · [Future buyer deployment](docs/DEPLOYMENT.md)
 
-## Repository map
+## Business value
 
-| Path | Purpose |
-| --- | --- |
-| [container_platform](container_platform/) | Installer, configuration, release orchestration and ZIP |
-| [terraform](terraform/) | Four separately managed stacks and shared modules |
-| [workflows](.github/workflows/) | CI, release candidate packaging and protected plan/apply |
-| [examples](examples/) | Reference HTTP app, single service and multiservice configurations |
-| [tests](tests/) | Local HTTP, configuration, safety and package checks |
+For SaaS teams, application owners and cloud consultants who want a repeatable ECS Fargate runtime for their own containers. The platform separates application releases from shared infrastructure and persistent data ownership.
+
+| Team need | Delivered mechanism | Practical value |
+| --- | --- | --- |
+| A common runtime for multiple applications | One configuration contract with independent service settings | Review routing, sizing and release inputs consistently. |
+| Controlled container changes | Immutable image digests, rolling updates and circuit-breaker configuration | Make the intended application revision explicit in delivery and recovery. |
+| Adaptation to an existing AWS estate | Managed or external networking, registry and data references | Define which resources the platform creates and which the buyer retains. |
+
+Teams bring their own application image. Production sizing, availability, security acceptance and operational ownership are established for each customer environment.
+
+### How much capacity does this configuration reserve?
+
+The sample API reserves one task, 256 CPU units and 512 MiB. The report separates minimum, desired and maximum capacity by service and across the stack. It excludes temporary rollout overlap, observed utilization and pricing.
+
+**Run locally** · Python 3.10–3.14 with [requirements.txt](requirements.txt) · [Implementation](container_platform/capacity.py) · [Tests](tests/test_capacity.py)
+
+```sh
+python -m container_platform capacity --config config/platform.example.yaml
+```
+
+## Capabilities
+
+- **Private networking.** Multi-AZ VPC or buyer-provided subnet IDs, with endpoints, zonal NAT or existing egress. The task ENIs remain private.
+- **Container delivery.** Managed or external registries, Linux X86_64 and ARM64 workload settings, independent services, digest pinning, rolling deployments and circuit breaker.
+- **Routing.** Optional internal or internet-facing ALB, HTTPS through ACM, host and path rules, IP target groups, opt-in Route 53 and WAF association.
+- **Storage.** Optional RDS PostgreSQL and EFS with separate Terraform state, encryption and AWS Backup integration.
+- **Operations.** Separate execution and task roles, OIDC with buyer-owned policies, CloudWatch telemetry, autoscaling and verified-digest rollback.
+
+The implementation uses Python, Terraform, GitHub Actions, Docker, Trivy, Checkov, Gitleaks, TFLint and Syft. [Versions and hashes](versions.lock) · [Terraform engineering](terraform/README.md)
+
+## Profiles and integration
+
+| Profile | Default shape | Intended use |
+| --- | --- | --- |
+| Starter | One service with one task, rolling updates, optional routes | Initial application with a small footprint |
+| Professional | Multiservice configuration, per-service scaling and opt-in HTTPS/data | SaaS and production teams |
+| Enterprise | Shared core, longer log retention, independent environment states and governance options | Multiple controlled environments |
+
+All profiles start in Development Mode. Cost-bearing services are selected explicitly. The four integration modes are standalone, customer infrastructure, AWS Secure Cloud Foundation outputs and AWS DevSecOps Platform release digests. [Configuration and ownership](docs/CONFIGURATION.md) · [Costs](COST-ESTIMATION.md)
 
 ## Security and assurance
 
@@ -110,9 +100,31 @@ The recorded local run passed **11 Python/HTTP tests** and **six Terraform mock 
 
 Scaling is independent per service. Fixed capacity is Terraform-owned. For scaled services, the scaling target owns desired count while Terraform owns its bounds. Recovering an image requires a new, explicitly approved plan. [Operational trade-offs](docs/OPERATIONS.md)
 
+## Repository map
+
+<details>
+<summary><b>Show the folders</b></summary>
+
+| Path | Purpose |
+| --- | --- |
+| [container_platform](container_platform/) | Installer, configuration, release orchestration and ZIP |
+| [terraform](terraform/) | Four separately managed stacks and shared modules |
+| [workflows](.github/workflows/) | CI, release candidate packaging and protected plan/apply |
+| [examples](examples/) | Reference HTTP app, single service and multiservice configurations |
+| [tests](tests/) | Local HTTP, configuration, safety and package checks |
+
+</details>
+
 ## Delivery and commercial enquiries
 
 [Commercial brief and proposed pilot](COMMERCIAL-BRIEF.md) · [Compare the AWS solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
+
+[Download the engineering candidate](https://github.com/griffin-it-consulting/aws-container-platform/releases/tag/v1.0.0) · [Commercial scope](PRODUCT.md) · [Engineering report](FINAL-ENGINEERING-REPORT.md) · [License status](LICENSE)
+
+To scope the pilot, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the image digest, health-check endpoint, traffic expectations, persistence needs and existing network references. Licensing, implementation, pricing and support are agreed separately; this repository includes no managed service or SLA.
+
+<details>
+<summary><b>What is included and what remains to be agreed</b></summary>
 
 The v1.0.0 engineering candidate packages the runtime source and operating documentation for technical evaluation and a scoped implementation engagement.
 
@@ -125,11 +137,9 @@ The v1.0.0 engineering candidate packages the runtime source and operating docum
 
 **Evaluation path:** validate a profile → map your container and existing resources → review security and cost decisions → agree a deployment and recovery acceptance plan.
 
-[Download the engineering candidate](https://github.com/griffin-it-consulting/aws-container-platform/releases/tag/v1.0.0) · [Commercial scope](PRODUCT.md) · [Engineering report](FINAL-ENGINEERING-REPORT.md) · [License status](LICENSE)
-
 The deterministic ZIP includes source, Terraform, documentation, tests, editable diagrams, a per-file SHA-256 manifest and SPDX inventory when supplied. Release assets are versioned snapshots. Final commercial use and redistribution terms require agreement with the owner.
 
-To scope the pilot, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the image digest, health-check endpoint, traffic expectations, persistence needs and existing network references. Licensing, implementation, pricing and support are agreed separately; this repository includes no managed service or SLA.
+</details>
 
 ## Author and credentials
 
