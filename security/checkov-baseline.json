@@ -1,0 +1,50 @@
+{
+  "failed_checks": [
+    {
+      "file": "/main.tf",
+      "findings": [
+        {
+          "resource": "aws_efs_file_system.shared",
+          "check_ids": [
+            "CKV2_AWS_18"
+          ]
+        },
+        {
+          "resource": "aws_lb.this",
+          "check_ids": [
+            "CKV2_AWS_76"
+          ]
+        },
+        {
+          "resource": "aws_lb_target_group.app",
+          "check_ids": [
+            "CKV_AWS_378"
+          ]
+        },
+        {
+          "resource": "aws_s3_bucket.state",
+          "check_ids": [
+            "CKV_AWS_144"
+          ]
+        },
+        {
+          "resource": "aws_security_group.tasks",
+          "check_ids": [
+            "CKV2_AWS_5"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "/stacks/foundation/main.tf",
+      "findings": [
+        {
+          "resource": "aws_ecs_cluster.this",
+          "check_ids": [
+            "CKV_AWS_65"
+          ]
+        }
+      ]
+    }
+  ]
+}

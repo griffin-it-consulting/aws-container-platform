@@ -11,7 +11,7 @@ Local execution used Windows x86-64, Python 3.10.11 and Terraform 1.17.1. AWS pr
 | JSON Schema, profiles and documentation | Passed. The configuration loader validates YAML and schema. Checked 22 Markdown files for resolved relative links. |
 | Trivy | Dockerfile and assembled reference-image archive passed at high/critical thresholds. Linux Docker Engine was unavailable. No Docker build, Docker run or hosted workflow was executed. |
 | Syft | SPDX 2.3 source inventory generated from the project, with 26 packages/components. |
-| Checkov | 164 checks passed, six failed, zero skips, zero parsing errors. The strict CI gate remains enabled. |
+| Checkov | 164 checks passed, six failed, zero skips, zero parsing errors. CI accepts only these six documented findings through [a baseline](security/checkov-baseline.json); any new finding still fails. |
 | Distribution | See the package and clean-install verification evidence beside the ZIP in `dist`. |
 
 ## Remaining Checkov findings

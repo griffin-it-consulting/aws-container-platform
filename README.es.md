@@ -1,16 +1,22 @@
-![AWS Container Platform con el grifo dorado](assets/banner.es.png)
+<div align="center">
+
+<a href="https://github.com/griffin-it-consulting"><img src="assets/griffin-mark.png" alt="Griffin IT Consulting" width="60"></a>
 
 # AWS Container Platform
 
 **Dimensiona servicios privados en ECS Fargate antes de aprobar el despliegue.**
 
-Candidato de ingeniería 1.0.0 · Arquitectura V3 · Serie 03/07 · [English](README.md)
+[![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml)
+
+Serie de arquitectura AWS 03/07 &nbsp;·&nbsp; Candidato de ingeniería 1.0.0 &nbsp;·&nbsp; Arquitectura V3 &nbsp;·&nbsp; [English](README.md)
+
+[Arquitectura](#arquitectura) &nbsp;·&nbsp; [Inicio rápido](#inicio-rápido) &nbsp;·&nbsp; [Validación](#seguridad-y-validación) &nbsp;·&nbsp; [Consultas comerciales](#entrega-y-consultas-comerciales)
+
+</div>
 
 Plataforma Amazon ECS Fargate para APIs, aplicaciones web y workers, operada en la cuenta AWS del comprador. Una configuración YAML define red privada, revisiones de contenedor, rutas y escalamiento. Cuatro stacks Terraform separan infraestructura compartida, datos persistentes y servicios.
 
 **Estado de entrega:** infraestructura y herramientas locales implementadas. Permanecen seis hallazgos de Checkov y la aceptación de un despliegue real. [Validación y límites](VALIDATION.md)
-
-[Arquitectura](#arquitectura) · [Inicio rápido](#inicio-rápido) · [Validación](#seguridad-y-validación) · [Consultas comerciales](#entrega-y-consultas-comerciales)
 
 ## Valor para el negocio
 
@@ -84,9 +90,11 @@ bash scripts/install.sh
 
 ## Seguridad y validación
 
+**En cada cambio:** GitHub Actions ejecuta 13 pruebas Python/HTTP, pruebas Terraform simuladas, analizadores de seguridad y arranque y parada del contenedor. [Ver los resultados](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml)
+
 Development Mode bloquea operaciones AWS antes de usar credenciales o subprocesos. Terraform local usa backend desactivado y proveedores simulados. La entrega futura comprueba cuenta, región, entorno, fuente y digest del plan.
 
-Pasaron **11 pruebas Python/HTTP** y **seis pruebas Terraform simuladas**, junto con Ruff, TFLint, Gitleaks y actionlint. Checkov registró **164 comprobaciones aprobadas, seis fallidas y ninguna omitida**; su control estricto sigue activo. Docker Engine, Linux nativo, workflows alojados y despliegue AWS permanecen sin verificar.
+Pasaron **11 pruebas Python/HTTP** y **seis pruebas Terraform simuladas**, junto con Ruff, TFLint, Gitleaks y actionlint. Checkov registró **164 comprobaciones aprobadas, seis fallidas y ninguna omitida**; el CI acepta solo esos [seis hallazgos documentados](security/checkov-baseline.json) y falla ante cualquier otro. El instalador Linux y el despliegue AWS permanecen sin verificar.
 
 La capacidad fija pertenece a Terraform. Cuando hay escalamiento, el objetivo de escalamiento controla el número deseado y Terraform controla sus límites. Recuperar una imagen requiere un nuevo plan aprobado.
 
@@ -125,9 +133,12 @@ Para definir el piloto, [contacta a Emanuel Gonzalez Michea](https://www.linkedi
 
 ## Autor y credenciales
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
-Selecciona una insignia para verificar la credencial en Credly.
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" height="126" alt="AWS Certified Developer – Associate"></a>
-<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce Certification"></a>
+<div align="center">
+
+← [02 DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Toda la serie](https://github.com/griffin-it-consulting#serie-de-arquitectura-aws) &nbsp;·&nbsp; [04 Serverless SaaS](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md) →
+
+</div>

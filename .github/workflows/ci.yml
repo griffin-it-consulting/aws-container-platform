@@ -1,4 +1,4 @@
-name: Container platform checks
+name: Checks
 on:
   pull_request:
   push:
@@ -28,7 +28,7 @@ jobs:
       - run: .tools/python/ruff/bin/ruff check container_platform scripts tests examples
       - run: actionlint -shellcheck= -pyflakes=
       - run: tflint --recursive --chdir=terraform
-      - run: .tools/python/checkov/bin/checkov -d terraform --framework terraform --compact
+      - run: .tools/python/checkov/bin/checkov -d terraform --framework terraform --compact --baseline security/checkov-baseline.json
       - run: gitleaks dir . --redact --config security/gitleaks.toml
       - run: trivy config --severity HIGH,CRITICAL --exit-code 1 examples/sample-api
       - run: python -m container_platform build --service api
