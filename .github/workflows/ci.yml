@@ -38,7 +38,7 @@ jobs:
         run: |
           container=$(docker run -d --read-only --cap-drop ALL -p 127.0.0.1:8080:8080 container-platform-api:candidate)
           trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
-          curl --fail --retry 15 --retry-connrefused --retry-delay 2 http://127.0.0.1:8080/ready
+          curl --fail --retry 15 --retry-all-errors --retry-delay 2 http://127.0.0.1:8080/ready
           docker stop --time 15 "$container"
           test "$(docker inspect --format '{{.State.ExitCode}}' "$container")" = 0
       - name: Produce container component inventory
