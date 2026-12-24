@@ -104,7 +104,7 @@ La capacidad fija pertenece a Terraform. Cuando hay escalamiento, el objetivo de
 
 ## Entrega y consultas comerciales
 
-[Ficha comercial y piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Comparar las soluciones AWS](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)
+[Ficha comercial y piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Comparar las soluciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
 
 El candidato v1.0.0 reúne código, diagramas y documentación para una evaluación técnica y una implementación con alcance acordado.
 
@@ -117,7 +117,7 @@ El candidato v1.0.0 reúne código, diagramas y documentación para una evaluaci
 
 **Ruta de evaluación:** validar un perfil → mapear contenedores y recursos existentes → revisar seguridad y costos → acordar pruebas de despliegue y recuperación.
 
-[Descargar candidato v1.0.0](https://github.com/emanuelgm1998-byte/aws-container-platform/releases/tag/v1.0.0) · [Alcance comercial](PRODUCT.md) · [Informe de ingeniería](FINAL-ENGINEERING-REPORT.md) · [Licencia](LICENSE)
+[Descargar candidato v1.0.0](https://github.com/griffin-it-consulting/aws-container-platform/releases/tag/v1.0.0) · [Alcance comercial](PRODUCT.md) · [Informe de ingeniería](FINAL-ENGINEERING-REPORT.md) · [Licencia](LICENSE)
 
 El ZIP determinista incluye fuentes, Terraform, documentación, pruebas, diagramas, manifiesto SHA-256 e inventario SPDX cuando se aporta. Cada release conserva su versión fija. Los términos de uso comercial y redistribución requieren acuerdo con el propietario.
 
@@ -125,7 +125,7 @@ Para definir el piloto, [contacta a Emanuel Gonzalez Michea](https://www.linkedi
 
 ## Autor y credenciales
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/emanuelgm1998-byte) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
 Selecciona una insignia para verificar la credencial en Credly.
 

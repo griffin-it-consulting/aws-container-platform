@@ -1,6 +1,6 @@
 # AWS Container Platform — commercial brief
 
-[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md) · [Compare solutions](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
+[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md) · [Compare solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
 
 ## Business decision
 

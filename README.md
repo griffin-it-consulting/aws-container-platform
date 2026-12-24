@@ -104,7 +104,7 @@ Scaling is independent per service. Fixed capacity is Terraform-owned. For scale
 
 ## Delivery and commercial enquiries
 
-[Commercial brief and proposed pilot](COMMERCIAL-BRIEF.md) · [Compare the AWS solutions](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
+[Commercial brief and proposed pilot](COMMERCIAL-BRIEF.md) · [Compare the AWS solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
 
 The v1.0.0 engineering candidate packages the runtime source and operating documentation for technical evaluation and a scoped implementation engagement.
 
@@ -117,7 +117,7 @@ The v1.0.0 engineering candidate packages the runtime source and operating docum
 
 **Evaluation path:** validate a profile → map your container and existing resources → review security and cost decisions → agree a deployment and recovery acceptance plan.
 
-[Download the engineering candidate](https://github.com/emanuelgm1998-byte/aws-container-platform/releases/tag/v1.0.0) · [Commercial scope](PRODUCT.md) · [Engineering report](FINAL-ENGINEERING-REPORT.md) · [License status](LICENSE)
+[Download the engineering candidate](https://github.com/griffin-it-consulting/aws-container-platform/releases/tag/v1.0.0) · [Commercial scope](PRODUCT.md) · [Engineering report](FINAL-ENGINEERING-REPORT.md) · [License status](LICENSE)
 
 The deterministic ZIP includes source, Terraform, documentation, tests, editable diagrams, a per-file SHA-256 manifest and SPDX inventory when supplied. Release assets are versioned snapshots. Final commercial use and redistribution terms require agreement with the owner.
 
@@ -125,7 +125,7 @@ To scope the pilot, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/i
 
 ## Author and credentials
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/emanuelgm1998-byte) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
 Select a badge to verify the credential on Credly.
 
