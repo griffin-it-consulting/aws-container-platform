@@ -1,5 +1,7 @@
 # Validation
 
+## Local run, 4 December 2026
+
 Local execution used Windows x86-64, Python 3.10.11 and Terraform 1.17.1. AWS provider 6.3.0 is pinned by the previously verified cross-platform lock. Infrastructure tests used an isolated local provider mirror, backend-disabled init and a mock AWS provider. No live AWS identity or API was used.
 
 | Check | Result |
@@ -9,10 +11,24 @@ Local execution used Windows x86-64, Python 3.10.11 and Terraform 1.17.1. AWS pr
 | Ruff, TFLint, Gitleaks, actionlint | Passed. |
 | Bash and PowerShell | Syntax checks passed. Linux installer execution was not tested natively. |
 | JSON Schema, profiles and documentation | Passed. The configuration loader validates YAML and schema. Checked 22 Markdown files for resolved relative links. |
-| Trivy | Dockerfile and assembled reference-image archive passed at high/critical thresholds. Linux Docker Engine was unavailable. No Docker build, Docker run or hosted workflow was executed. |
+| Trivy | Dockerfile and assembled reference-image archive passed at high/critical thresholds. Linux Docker Engine was unavailable. No Docker build, Docker run or hosted workflow was executed in this local run; see the hosted run below. |
 | Syft | SPDX 2.3 source inventory generated from the project, with 26 packages/components. |
 | Checkov | 164 checks passed, six failed, zero skips, zero parsing errors. CI accepts only these six documented findings through [a baseline](security/checkov-baseline.json); any new finding still fails. |
 | Distribution | See the package and clean-install verification evidence beside the ZIP in `dist`. |
+
+## Hosted run, 24 December 2026
+
+[GitHub Actions run 51613917635](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51613917635) passed on commit `38856d7`, on Ubuntu 24.04 with Python 3.12.12 and Terraform 1.13.5. No AWS identity or API was used.
+
+| Check | Result |
+| ---- | ---- |
+| Python / HTTP | 13 tests passed. |
+| Terraform | Format, init and validate passed. Six mock tests passed. |
+| Ruff, actionlint, TFLint, Gitleaks, Trivy configuration | Passed. |
+| Checkov | Passed against the baseline of six documented findings. |
+| Reference container | Docker build and Trivy image scan passed at high/critical thresholds. The container started with a read-only filesystem, answered `/ready` and stopped with exit code 0. |
+
+The AWS delivery and packaging workflows have no recorded runs. The `install.sh` script was not part of this run. Live AWS deployment, OIDC federation, image pull from AWS, autoscaling, failover, rollback and data recovery remain untested.
 
 ## Remaining Checkov findings
 

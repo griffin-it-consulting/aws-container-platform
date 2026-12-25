@@ -22,13 +22,13 @@ El comprador aporta el digest de imagen, el endpoint de salud, el tráfico esper
 
 ## Evidencia disponible y aceptación pendiente
 
-El candidato incluye cuatro stacks Terraform, CLI de configuración, workflows de entrega y documentación operativa. El registro aprobó 11 pruebas Python/HTTP y seis pruebas Terraform simuladas. Se mantienen seis hallazgos Checkov; están pendientes la ejecución con Docker Engine y la aceptación AWS real. [Consultar el registro técnico](README.es.md#seguridad-y-validación).
+La demostración incluye cuatro stacks Terraform, CLI de configuración, workflows de entrega y documentación operativa. El registro aprobó 13 pruebas Python/HTTP, seis pruebas Terraform simuladas y la construcción, el arranque y la parada del contenedor de muestra en GitHub Actions. Se mantienen seis hallazgos Checkov; está pendiente la aceptación AWS real. [Consultar el registro técnico](README.es.md#alcance).
 
 **Criterios propuestos para el entorno del comprador:** La imagen aportada inicia y supera los controles de salud; funcionan rutas y conectividad privada; se mide el escalado; un rollback aprobado restaura la imagen seleccionada; la persistencia cumple los objetivos de recuperación acordados.
 
 ## Límites del alcance
 
-El comprador aporta la imagen de aplicación. Dimensionamiento, dependencias externas, migración de datos y disponibilidad dependen de esa aplicación. El candidato no establece aceptación productiva para cualquier imagen.
+El comprador aporta la imagen de aplicación. Dimensionamiento, dependencias externas, migración de datos y disponibilidad dependen de esa aplicación. La demostración no establece aceptación productiva para cualquier imagen.
 
 El comprador conserva el control de cuentas, datos, credenciales y autorizaciones. Deben acordarse responsables, costos AWS y de terceros, recuperación y tratamiento de defectos. La licencia vigente del repositorio determina los derechos actuales; servicios profesionales, hosting y soporte requieren términos separados. Este documento no fija precios, SLA ni garantiza ahorros o cumplimiento.
 

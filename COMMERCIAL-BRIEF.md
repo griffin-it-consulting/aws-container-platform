@@ -22,13 +22,13 @@ The buyer supplies the image digest, health-check endpoint, traffic expectations
 
 ## Available evidence and remaining acceptance
 
-The engineering candidate provides four Terraform stacks, a configuration CLI, delivery workflows and operating documentation. Recorded validation passed 11 Python/HTTP tests and six Terraform mock tests. Six Checkov findings remain open; Docker-engine execution and live AWS acceptance are pending. [Review the technical record](README.md#security-and-assurance).
+The demonstration provides four Terraform stacks, a configuration CLI, delivery workflows and operating documentation. Recorded validation passed 13 Python/HTTP tests, six Terraform mock tests, and a build, start and stop of the sample container in GitHub Actions. Six Checkov findings remain open; live AWS acceptance is pending. [Review the technical record](README.md#scope).
 
 **Proposed criteria for the buyer's environment:** The supplied image starts and passes health checks; routing and private connectivity work; scaling behavior is measured; an approved rollback restores the selected image; any persistence meets agreed recovery objectives.
 
 ## Scope boundaries
 
-The buyer supplies the application image. Traffic sizing, external dependencies, data migration and availability objectives are specific to that application. This candidate does not establish production acceptance for an arbitrary image.
+The buyer supplies the application image. Traffic sizing, external dependencies, data migration and availability objectives are specific to that application. This demonstration does not establish production acceptance for an arbitrary image.
 
 The buyer controls accounts, data, credentials and authorizations. Agree operational ownership, AWS and third-party costs, recovery and defect handling. The repository's existing license governs current rights; professional services, hosting and support require separate terms. This brief sets no price or SLA and guarantees no savings or compliance outcome.
 
