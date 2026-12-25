@@ -18,7 +18,7 @@ def layout(title, nodes):
 <text x="35" y="38" fill="#aac8dd" font-family="Arial,sans-serif" font-size="15" font-weight="700">AWS CONTAINER PLATFORM</text>
 <text x="34" y="83" fill="#f2f8fc" font-family="Arial,sans-serif" font-size="34" font-weight="700">{escape(title)}</text>''']
     if title == "High-level AWS architecture":
-        for path in ("M171 155V133H953V155", "M571 273L571 289H760V382H794", "M950 273V319", "M794 378H730"):
+        for path in ("M171 155V133H953V155", "M571 273V296H760V345H794", "M950 273V319", "M794 400H730"):
             parts.append(f'<path d="{path}" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>')
     else:
         for index in range(len(nodes)-1):
