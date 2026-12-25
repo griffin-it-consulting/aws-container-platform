@@ -1,37 +1,46 @@
-# AWS Container Platform — commercial brief
+# AWS Container Platform — proposed pilot
 
-[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md) · [Compare solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
+[Español](COMMERCIAL-BRIEF.es.md) · [See the demonstration](README.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
 
-## Business decision
+For teams that already have an application in a container and want to run it on AWS.
 
-**Onboard an existing container into a consistent private ECS Fargate runtime.**
+## What the pilot helps you decide
 
-SaaS and application teams with a containerized API, web service or worker and an identified infrastructure owner.
+**Is this application ready to run on AWS, and how much capacity will it reserve?**
 
-## Proposed pilot
+1. We choose one service and one image.
+2. We agree on how its health is checked, what it receives, what it connects to and whether it stores data.
+3. We calculate CPU and memory in normal operation and at the limit.
+4. We review the Terraform configuration and write down the risks.
 
-Select one image digest and one service. Agree health checks, ingress, egress and persistence, then validate a profile before planning an authorized deployment.
+## What you receive
 
-The buyer supplies the image digest, health-check endpoint, traffic expectations, persistence needs and existing network references. Agree scope and deliverables before changing the buyer's environment.
-
-| Pilot deliverable | Content to agree |
+| Deliverable | It is complete when |
 | --- | --- |
-| Service onboarding | Reviewed image, ports, health checks, routing and resource settings |
-| Infrastructure boundary | Ownership across bootstrap, foundation, data and runtime stacks |
-| Operational acceptance | Evidence for deployment, scaling, rollback and any selected data recovery |
+| Capacity calculation | It shows the minimum, normal and maximum for the service, with its assumptions |
+| List of risks | Each point has a severity and a proposal |
+| Proposed configuration | It passes validation without connecting to AWS and has assigned owners |
 
-## Available evidence and remaining acceptance
+These are proposed deliverables. Final scope, price and dates are agreed in writing before work starts.
 
-The demonstration provides four Terraform stacks, a configuration CLI, delivery workflows and operating documentation. Recorded validation passed 13 Python/HTTP tests, six Terraform mock tests, and a build, start and stop of the sample container in GitHub Actions. Six Checkov findings remain open; live AWS acceptance is pending. [Review the technical record](README.md#scope).
+## What I need from you
 
-**Proposed criteria for the buyer's environment:** The supplied image starts and passes health checks; routing and private connectivity work; scaling behavior is measured; an approved rollback restores the selected image; any persistence meets agreed recovery objectives.
+- The image and how to check its health.
+- The traffic you expect and whether the application stores data.
+- The network you already have in AWS, if any.
 
-## Scope boundaries
+Do not send passwords, access keys or customer data. You keep control of your accounts and authorize every change.
 
-The buyer supplies the application image. Traffic sizing, external dependencies, data migration and availability objectives are specific to that application. This demonstration does not establish production acceptance for an arbitrary image.
+## What is tested and what is not
 
-The buyer controls accounts, data, credentials and authorizations. Agree operational ownership, AWS and third-party costs, recovery and defect handling. The repository's existing license governs current rights; professional services, hosting and support require separate terms. This brief sets no price or SLA and guarantees no savings or compliance outcome.
+The capacity calculation works locally. In GitHub Actions, 13 Python and HTTP tests, six Terraform mock tests, and the start and stop of the sample container pass. Nothing has been deployed to AWS. Checkov keeps [six documented findings](VALIDATION.md#remaining-checkov-findings). [Validation record](VALIDATION.md)
+
+## What is not included
+
+Developing your application, migrating data and load testing. Deployment to your account is agreed separately, with scaling and rollback tests.
+
+The pilot does not guarantee savings or compliance with a standard, and it does not include ongoing support or a service-level agreement (SLA). Charges from AWS and other providers belong to the account owner. Commercial use of the code requires a separate agreement.
 
 ## Next step
 
-[Discuss the pilot](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the image digest, health-check endpoint, traffic expectations, persistence needs and existing network references. Start by defining one scenario and the evidence needed to accept it.
+[Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and include which image you use, how its health is checked, the traffic you expect, whether it stores data and which network you already have.

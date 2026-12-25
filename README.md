@@ -139,7 +139,7 @@ The same checks run on every change.
 
 ## Contact
 
-**Next step: a review of your container deployment.** It can start with a single service. The result can be the capacity calculation, a list of risks and the proposed changes. [Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say which image you run, how its health is checked, the traffic you expect, whether it stores data, and which network you already have.
+**Next step: a review of your container deployment.** It can start with a single service. The result can be the capacity calculation, a list of risks and the proposed changes. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say which image you run, how its health is checked, the traffic you expect, whether it stores data, and which network you already have.
 
 Scope, price and support are agreed separately. This repository includes no managed service or service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
 

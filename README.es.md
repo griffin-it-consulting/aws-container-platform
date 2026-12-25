@@ -139,7 +139,7 @@ Las mismas comprobaciones se ejecutan en cada cambio.
 
 ## Contacto
 
-**Siguiente paso: una revisión de tu despliegue en contenedores.** Puede empezar con un solo servicio. El resultado puede ser el cálculo de capacidad, una lista de riesgos y los cambios propuestos. [Contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué imagen usas, cómo se comprueba su salud, el tráfico que esperas, si guarda datos y qué red ya tienes.
+**Siguiente paso: una revisión de tu despliegue en contenedores.** Puede empezar con un solo servicio. El resultado puede ser el cálculo de capacidad, una lista de riesgos y los cambios propuestos. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué imagen usas, cómo se comprueba su salud, el tráfico que esperas, si guarda datos y qué red ya tienes.
 
 Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
 

@@ -1,37 +1,46 @@
-# AWS Container Platform — ficha comercial
+# AWS Container Platform — piloto propuesto
 
-[English](COMMERCIAL-BRIEF.md) · [Documentación técnica](README.es.md) · [Comparar soluciones](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
+[English](COMMERCIAL-BRIEF.md) · [Ver la demostración](README.es.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
 
-## Decisión de negocio
+Para equipos que ya tienen una aplicación en un contenedor y quieren llevarla a AWS.
 
-**Incorporar un contenedor existente a una base consistente de ejecución privada en ECS Fargate.**
+## Qué decides con el piloto
 
-Equipos SaaS y de aplicaciones con una API, servicio web o worker en contenedor y un responsable de infraestructura definido.
+**¿Está lista esta aplicación para ejecutarse en AWS, y cuánta capacidad reservará?**
 
-## Piloto propuesto
+1. Elegimos un servicio y una imagen.
+2. Acordamos cómo se comprueba su salud, qué recibe, a qué se conecta y si guarda datos.
+3. Calculamos la CPU y la memoria en operación normal y en el límite.
+4. Revisamos la configuración de Terraform y anotamos los riesgos.
 
-Seleccionar un digest de imagen y un servicio. Acordar salud, entrada, salida y persistencia; después validar un perfil antes de planificar un despliegue autorizado.
+## Qué recibes
 
-El comprador aporta el digest de imagen, el endpoint de salud, el tráfico esperado, las necesidades de persistencia y las referencias de red existentes. El alcance y los entregables se acuerdan antes de intervenir su entorno.
-
-| Entregable del piloto | Contenido que debe acordarse |
+| Entregable | Está completo cuando |
 | --- | --- |
-| Incorporación de servicio | Imagen, puertos, salud, rutas y recursos revisados |
-| Límite de infraestructura | Propiedad entre los stacks de bootstrap, foundation, datos y runtime |
-| Aceptación operativa | Evidencia de despliegue, escalado, rollback y recuperación de datos seleccionada |
+| Cálculo de capacidad | Muestra mínimo, normal y máximo del servicio, con sus supuestos |
+| Lista de riesgos | Cada punto tiene una gravedad y una propuesta |
+| Configuración propuesta | Pasa las validaciones sin conectarse a AWS y tiene responsables asignados |
 
-## Evidencia disponible y aceptación pendiente
+Son entregables propuestos. El alcance final, el precio y los plazos se acuerdan por escrito antes de empezar.
 
-La demostración incluye cuatro stacks Terraform, CLI de configuración, workflows de entrega y documentación operativa. El registro aprobó 13 pruebas Python/HTTP, seis pruebas Terraform simuladas y la construcción, el arranque y la parada del contenedor de muestra en GitHub Actions. Se mantienen seis hallazgos Checkov; está pendiente la aceptación AWS real. [Consultar el registro técnico](README.es.md#alcance).
+## Qué necesito de ti
 
-**Criterios propuestos para el entorno del comprador:** La imagen aportada inicia y supera los controles de salud; funcionan rutas y conectividad privada; se mide el escalado; un rollback aprobado restaura la imagen seleccionada; la persistencia cumple los objetivos de recuperación acordados.
+- La imagen y la forma de comprobar su salud.
+- El tráfico que esperas y si la aplicación guarda datos.
+- La red que ya tienes en AWS, si existe.
 
-## Límites del alcance
+No envíes contraseñas, claves de acceso ni datos de clientes. Tú conservas el control de tus cuentas y autorizas cada cambio.
 
-El comprador aporta la imagen de aplicación. Dimensionamiento, dependencias externas, migración de datos y disponibilidad dependen de esa aplicación. La demostración no establece aceptación productiva para cualquier imagen.
+## Qué está probado y qué no
 
-El comprador conserva el control de cuentas, datos, credenciales y autorizaciones. Deben acordarse responsables, costos AWS y de terceros, recuperación y tratamiento de defectos. La licencia vigente del repositorio determina los derechos actuales; servicios profesionales, hosting y soporte requieren términos separados. Este documento no fija precios, SLA ni garantiza ahorros o cumplimiento.
+El cálculo de capacidad funciona en local. En GitHub Actions pasan 13 pruebas de Python y HTTP, seis pruebas de Terraform simuladas y el arranque y la parada del contenedor de muestra. Nada se ha desplegado en AWS. Checkov mantiene [seis hallazgos documentados](VALIDATION.md#remaining-checkov-findings). [Registro de validación](VALIDATION.md)
+
+## Qué queda fuera
+
+El desarrollo de tu aplicación, la migración de datos y las pruebas de carga. El despliegue en tu cuenta se acuerda aparte, con pruebas de escalamiento y de vuelta atrás.
+
+El piloto no garantiza ahorros ni el cumplimiento de una norma, y no incluye soporte continuo ni un acuerdo de nivel de servicio (SLA). Los cargos de AWS y de otros proveedores son del dueño de la cuenta. El uso comercial del código requiere un acuerdo aparte.
 
 ## Siguiente paso
 
-[Conversar sobre el piloto](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con el digest de imagen, el endpoint de salud, el tráfico esperado, las necesidades de persistencia y las referencias de red existentes. La primera decisión es concretar un escenario y su evidencia de aceptación.
+[Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué imagen usas, cómo se comprueba su salud, el tráfico que esperas, si guarda datos y qué red ya tienes.
