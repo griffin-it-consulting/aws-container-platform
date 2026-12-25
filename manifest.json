@@ -2,8 +2,6 @@
   "schema_version": 1,
   "name": "aws-container-platform",
   "version": "1.0.0",
-  "series": "03/07",
-  "architecture_revision": "V3",
   "default_mode": "development",
   "stacks": [
     "bootstrap",
@@ -22,6 +20,6 @@
     "foundation",
     "devsecops"
   ],
-  "license": "owner approval pending",
+  "license": "Evaluation only, see LICENSE",
   "artifact": "aws-container-platform-v1.0.0.zip"
 }

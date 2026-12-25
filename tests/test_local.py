@@ -3,6 +3,8 @@ import contextlib
 import io
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -35,6 +37,13 @@ class ConfigTests(unittest.TestCase):
         self.path.write_text("profile: starter\nprofile: professional",encoding="utf-8")
         with self.assertRaises(Problem):
             load(self.path)
+
+    def test_installer_runs_without_dependencies(self):
+        # -S hides installed packages, as on a machine where nothing has been installed yet.
+        result=subprocess.run([sys.executable,"-S","-m","container_platform.installer","--dry-run"],
+                              cwd=ROOT,capture_output=True,text=True,timeout=60)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertTrue(json.loads(result.stdout)["dry_run"])
 
     def test_cloud_gate_precedes_every_process(self):
         for command,flags in {

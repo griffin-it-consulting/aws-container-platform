@@ -3,12 +3,12 @@
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#527386"/></marker></defs>
 <rect width="1146" height="500" fill="#ecf3f7"/>
 <rect width="1146" height="111" fill="#101d2d"/>
-<text x="35" y="38" fill="#aac8dd" font-family="Arial,sans-serif" font-size="15" font-weight="700">AWS CONTAINER PLATFORM  /  03 OF 07</text>
+<text x="35" y="38" fill="#aac8dd" font-family="Arial,sans-serif" font-size="15" font-weight="700">AWS CONTAINER PLATFORM</text>
 <text x="34" y="83" fill="#f2f8fc" font-family="Arial,sans-serif" font-size="34" font-weight="700">High-level AWS architecture</text>
 <path d="M171 155V133H953V155" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M571 273L571 289H760V382H794" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M571 273V296H760V345H794" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M950 273V319" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M794 378H730" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M794 400H730" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="35" y="155" width="316" height="118" rx="10" fill="white" stroke="#a7bac8"/>
 <text x="55" y="199" fill="#12283d" font-family="Arial,sans-serif" font-size="19" font-weight="700">Clients and operators</text>
 <text x="55" y="227" fill="#3f5c72" font-family="Arial,sans-serif" font-size="13">Route 53 resolves DNS</text>

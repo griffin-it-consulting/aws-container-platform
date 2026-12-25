@@ -1,7 +1,6 @@
 """Cross-platform CLI for the ECS Fargate delivery lifecycle."""
 import argparse
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -14,6 +13,7 @@ from . import __version__
 from .common import ROOT, STACKS, WORK, Problem, isolated, run, save, stable
 from .configuration import inputs, load, need
 from .deployment import Deployment, build, gate, image_gate, local_image, selection
+from .installer import install
 from .package import package, verify
 
 DEFAULT = ROOT/"config/platform.local.yaml"
@@ -66,19 +66,6 @@ def parser():
             p.add_argument("--verify",type=Path)
             p.add_argument("--extract",type=Path)
     return app
-
-
-def install(dry_run):
-    need(sys.platform.startswith("linux") or sys.platform=="win32","Use Windows or Linux.")
-    need((3,10)<=sys.version_info[:2]<(3,15),"Use Python 3.10â€“3.14.")
-    venv=ROOT/".venv"
-    python=venv/("Scripts/python.exe" if os.name=="nt" else "bin/python")
-    if not dry_run:
-        if not python.is_file():
-            run([sys.executable,"-m","venv",str(venv)],timeout=300,capture=False)
-        run([str(python),"-m","pip","--isolated","install","--require-hashes","--disable-pip-version-check",
-             "--no-cache-dir","--index-url","https://pypi.org/simple","-r",str(ROOT/"requirements.txt")],timeout=600,capture=False)
-    return {"interpreter":str(python),"dry_run":dry_run}
 
 
 def configure(args):

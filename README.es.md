@@ -4,144 +4,150 @@
 
 # AWS Container Platform
 
-**Dimensiona servicios privados en ECS Fargate antes de aprobar el despliegue.**
+**Conoce cuánto reservarán tus contenedores en AWS, y quién es responsable de cada parte, antes de aprobar un despliegue.**
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml)
 
-Serie de arquitectura AWS 03/07 &nbsp;·&nbsp; Candidato de ingeniería 1.0.0 &nbsp;·&nbsp; Arquitectura V3 &nbsp;·&nbsp; [English](README.md)
-
-[Arquitectura](#arquitectura) &nbsp;·&nbsp; [Inicio rápido](#inicio-rápido) &nbsp;·&nbsp; [Validación](#seguridad-y-validación) &nbsp;·&nbsp; [Consultas comerciales](#entrega-y-consultas-comerciales)
+[Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
 
-Plataforma Amazon ECS Fargate para APIs, aplicaciones web y workers, operada en la cuenta AWS del comprador. Una configuración YAML define red privada, revisiones de contenedor, rutas y escalamiento. Cuatro stacks Terraform separan infraestructura compartida, datos persistentes y servicios.
+## El problema
 
-**Estado de entrega:** infraestructura y herramientas locales implementadas. Permanecen seis hallazgos de Checkov y la aceptación de un despliegue real. [Validación y límites](VALIDATION.md)
+Tu aplicación ya funciona en un contenedor y quieres llevarla a AWS. Antes de aprobarlo, alguien tiene que responder:
 
-## Arquitectura
+- ¿Cuánta CPU y memoria reservará en un día normal y cuánta en su límite?
+- ¿Qué quedará accesible desde Internet y qué seguirá siendo privado?
+- ¿Quién puede cambiarla y cómo se vuelve a la versión anterior?
+- ¿Qué recursos aparecerán en la factura de AWS?
 
-![Arquitectura AWS con Fargate privado, entrega controlada y datos opcionales](architecture/diagrams/high-level.png)
+Cuando las respuestas están solo en la cabeza de alguien o en la consola de AWS, es difícil revisarlas.
 
-Bootstrap, Foundation, Data y Runtime tienen estados independientes. Las tareas ECS usan subredes privadas; RDS y EFS opcionales usan subredes de datos aisladas. Route 53 resuelve el nombre opcional, ACM aporta el certificado del ALB y WAF es una asociación regional opcional. GitHub Actions pertenece al plano de entrega.
+## Qué entrega esta demostración
 
-[12 diagramas editables](architecture/diagrams/README.md) · [Decisiones](ARCHITECTURE-DECISIONS.md) · [Modelo de amenazas](architecture/threat-model/README.md)
+Es un ejemplo completo, con una aplicación de muestra, de cómo dejar esas decisiones por escrito, comprobarlas y conversarlas antes de crear algo en AWS.
 
-## Inicio rápido
+| Pregunta | Qué puedes revisar |
+| --- | --- |
+| ¿Cuánta capacidad? | Un informe con el mínimo, lo deseado y el máximo de tareas, CPU y memoria de cada servicio |
+| ¿Qué queda expuesto? | Código Terraform que mantiene los contenedores en subredes privadas, con un balanceador opcional delante |
+| ¿Quién cambia qué? | Cuatro stacks de Terraform separados: almacenamiento del estado, infraestructura compartida, datos y servicios en ejecución |
+| ¿Cómo se controlan los cambios? | Imágenes fijadas a una versión exacta y despliegues que exigen aprobar un plan concreto |
+| ¿Cuánto costará? | Una [estimación de costos](COST-ESTIMATION.md) con sus supuestos y lo que deja fuera |
+| ¿Qué sigue pendiente? | [Seis hallazgos de seguridad](VALIDATION.md#remaining-checkov-findings), a la vista y sin ocultar |
 
-Usa Python 3.10–3.14 desde la raíz del proyecto. El instalador mantiene el entorno virtual dentro del workspace.
+## Pruébala
 
-**PowerShell**
+Todo esto se ejecuta en tu computador. Necesitas Git y Python 3.10–3.14. No hace falta una cuenta de AWS y no se crea nada en AWS.
+
+**Windows (PowerShell)**
 
 ```powershell
+git clone https://github.com/griffin-it-consulting/aws-container-platform.git
+cd aws-container-platform
 .\scripts\install.ps1
-.\.venv\Scripts\python.exe -m container_platform configure --profile starter
+.\.venv\Scripts\python.exe -m container_platform capacity --config examples/multi-service/platform.yaml
 .\.venv\Scripts\python.exe -m container_platform validate
 ```
 
-**Bash**
+Si PowerShell bloquea el instalador, usa `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`. Se aplica solo a ese comando.
+
+**Linux (Bash)**
 
 ```bash
+git clone https://github.com/griffin-it-consulting/aws-container-platform.git
+cd aws-container-platform
 bash scripts/install.sh
-.venv/bin/python -m container_platform configure --profile starter
+.venv/bin/python -m container_platform capacity --config examples/multi-service/platform.yaml
 .venv/bin/python -m container_platform validate
 ```
 
-[Inicio rápido completo](QUICKSTART.md) · [Guía operativa en español](docs/GUIA-OPERATIVA.es.md) · [Tu propio contenedor](docs/CONFIGURATION.md#bring-your-own-container) · [Despliegue](docs/DEPLOYMENT.md)
+El comando `capacity` lee un ejemplo con tres servicios ficticios. Sus totales son:
 
-## Valor para el negocio
+| | Tareas | Unidades de CPU | Memoria |
+| --- | ---: | ---: | ---: |
+| Operación normal | 5 | 1.280 | 2.560 MiB |
+| En el límite configurado | 9 | 2.304 | 4.608 MiB |
 
-Para equipos SaaS, responsables de aplicaciones y consultores que necesitan un entorno ECS repetible para sus propios contenedores.
+1.024 unidades de CPU equivalen a una vCPU. Estas cifras son lo que reserva la configuración. No incluyen las tareas adicionales que se ejecutan brevemente durante una actualización, el consumo real ni los precios.
 
-| Necesidad | Mecanismo incluido | Utilidad para el equipo |
-| --- | --- | --- |
-| Un entorno común para varias aplicaciones | Contrato de configuración con servicios independientes | Revisar rutas, capacidad y versiones de forma consistente. |
-| Controlar los cambios de aplicación | Digest inmutable, actualización gradual y circuit breaker | Hacer explícita la revisión prevista para entrega y recuperación. |
-| Integrarse con infraestructura existente | Referencias a red, registro y datos externos | Definir qué crea la plataforma y qué conserva el cliente. |
+El comando `validate` comprueba la configuración y ejecuta las pruebas de Python. Para cambiar el ejemplo o usar tu propio contenedor, consulta la [guía operativa](docs/GUIA-OPERATIVA.es.md), el [inicio rápido completo](QUICKSTART.md) y la [guía de configuración](docs/CONFIGURATION.md#bring-your-own-container) (estas dos últimas, en inglés).
 
-El equipo aporta su imagen. Capacidad, disponibilidad, seguridad y operación se aceptan para cada entorno del comprador.
+## Arquitectura
 
-### ¿Cuánta capacidad reserva esta configuración?
+![Arquitectura AWS con contenedores Fargate privados, entrega controlada y servicios de datos opcionales](architecture/diagrams/high-level.png)
 
-La API de ejemplo reserva una tarea, 256 unidades de CPU y 512 MiB. El informe separa capacidad mínima, deseada y máxima por servicio y en total. Excluye la capacidad temporal durante el despliegue, el consumo observado y los precios.
+Los contenedores se ejecutan en Amazon ECS Fargate, en subredes privadas y sin direcciones IP públicas. Los usuarios llegan a ellos por un balanceador opcional, que puede usar HTTPS, un nombre de dominio y un firewall de aplicaciones web. La base de datos PostgreSQL (RDS) y los archivos compartidos (EFS) son opcionales y quedan en subredes separadas.
 
-**Prueba local** · Python 3.10–3.14 con [requirements.txt](requirements.txt) · [Código](container_platform/capacity.py) · [Pruebas](tests/test_capacity.py)
-
-```sh
-python -m container_platform capacity --config config/platform.example.yaml
-```
-
-## Capacidades y perfiles
-
-- VPC gestionada o red existente; endpoints, NAT por zona o salida aportada por el cliente.
-- Registros gestionados o externos, imágenes por digest y configuración Linux X86_64/ARM64.
-- ALB interno o público, HTTPS, reglas por host/ruta y asociaciones DNS/WAF opcionales.
-- RDS PostgreSQL y EFS opcionales, cifrado, estado separado e integración AWS Backup.
-- Roles de tarea y ejecución separados, telemetría CloudWatch y escalamiento por servicio.
-
-| Perfil | Configuración inicial | Uso previsto |
-| --- | --- | --- |
-| Starter | Un servicio y una tarea, rutas opcionales | Primera aplicación. |
-| Professional | Varios servicios, escalamiento y datos/HTTPS opcionales | Equipos SaaS con aplicaciones independientes. |
-| Enterprise | Núcleo compartido, mayor retención y estados por entorno | Varios entornos con gobierno definido. |
-
-Todos comienzan en Development Mode. Los servicios con costo se eligen explícitamente. Los modos de integración cubren uso independiente, infraestructura del cliente, salidas de AWS Secure Cloud Foundation y digests de AWS DevSecOps Platform.
-
-[Configuración y propiedad](docs/CONFIGURATION.md) · [Costos](COST-ESTIMATION.md) · [Versiones](versions.lock)
-
-## Seguridad y validación
-
-**En cada cambio:** GitHub Actions ejecuta 13 pruebas Python/HTTP, pruebas Terraform simuladas, analizadores de seguridad y arranque y parada del contenedor. [Ver los resultados](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml)
-
-Development Mode bloquea operaciones AWS antes de usar credenciales o subprocesos. Terraform local usa backend desactivado y proveedores simulados. La entrega futura comprueba cuenta, región, entorno, fuente y digest del plan.
-
-Pasaron **11 pruebas Python/HTTP** y **seis pruebas Terraform simuladas**, junto con Ruff, TFLint, Gitleaks y actionlint. Checkov registró **164 comprobaciones aprobadas, seis fallidas y ninguna omitida**; el CI acepta solo esos [seis hallazgos documentados](security/checkov-baseline.json) y falla ante cualquier otro. El instalador Linux y el despliegue AWS permanecen sin verificar.
-
-La capacidad fija pertenece a Terraform. Cuando hay escalamiento, el objetivo de escalamiento controla el número deseado y Terraform controla sus límites. Recuperar una imagen requiere un nuevo plan aprobado.
-
-[Evidencia y hallazgos](VALIDATION.md) · [Seguridad](SECURITY.md) · [Operación](docs/OPERATIONS.md) · [AWS Well-Architected](docs/WELL-ARCHITECTED.md)
-
-## Mapa del repositorio
+[12 diagramas](architecture/diagrams/README.md) · [Decisiones de diseño](ARCHITECTURE-DECISIONS.md) · [Modelo de amenazas](architecture/threat-model/README.md)
 
 <details>
-<summary><b>Ver las carpetas</b></summary>
+<summary><b>Detalles técnicos</b></summary>
 
-| Ruta | Contenido |
+- **Red.** Una VPC nueva en dos o tres zonas de disponibilidad, o tus subredes existentes. Salida mediante endpoints de VPC, un NAT gateway por zona o tu propia ruta.
+- **Imágenes.** Amazon ECR o un registro externo, fijadas por digest. Configuración para Linux X86_64 y ARM64.
+- **Despliegue.** Actualización gradual con el circuit breaker de ECS. Volver a una imagen anterior requiere un plan nuevo, aprobado explícitamente.
+- **Escalamiento.** Independiente para cada servicio. Terraform controla la capacidad fija. En los servicios con escalamiento, Terraform controla los límites y el objetivo de escalamiento controla el número deseado.
+- **Permisos.** Roles de ejecución y de tarea separados por servicio. Acceso de GitHub Actions mediante OIDC, con políticas IAM que aporta el dueño de la cuenta.
+- **Operación.** Registros en CloudWatch y, de forma opcional, alarmas, Container Insights y AWS Backup.
+- **Perfiles.** `starter` (un servicio), `professional` (varios servicios con escalamiento) y `enterprise` (mayor retención de registros y entornos separados) son configuraciones iniciales del mismo código.
+- **Integración.** Puede usar las salidas de [AWS Secure Cloud Foundation](https://github.com/griffin-it-consulting/aws-secure-cloud-foundation/blob/main/README.es.md) y los digests de imagen de [AWS DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md).
+
+[Terraform](terraform/README.md) · [Operación](docs/OPERATIONS.md) · [Versiones y hashes de las herramientas](versions.lock) · [AWS Well-Architected](docs/WELL-ARCHITECTED.md)
+
+| Carpeta | Contenido |
 | --- | --- |
-| [container_platform](container_platform/) | CLI, configuración, entregas y empaquetado |
+| [container_platform](container_platform/) | Herramienta de línea de comandos: configuración, capacidad, entrega y empaquetado |
 | [terraform](terraform/) | Cuatro stacks y módulos compartidos |
-| [workflows](.github/workflows/) | CI, empaquetado y plan/aplicación protegidos |
-| [examples](examples/) | Aplicación HTTP y configuraciones |
-| [tests](tests/) | Comportamiento local e integridad |
+| [examples](examples/) | Aplicación HTTP de muestra y configuraciones |
+| [tests](tests/) | Pruebas de configuración, seguridad de uso, HTTP y empaquetado |
+| [workflows](.github/workflows/) | Comprobaciones automáticas, empaquetado y entrega en AWS |
 
 </details>
 
-## Entrega y consultas comerciales
+## Alcance
 
-[Ficha comercial y piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Comparar las soluciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
+**Esto es una demostración con datos ficticios.** La aplicación, los nombres de los servicios y las configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
 
-[Descargar candidato v1.0.0](https://github.com/griffin-it-consulting/aws-container-platform/releases/tag/v1.0.0) · [Alcance comercial](PRODUCT.md) · [Informe de ingeniería](FINAL-ENGINEERING-REPORT.md) · [Licencia](LICENSE)
+**Qué se validó.** El [25 de diciembre de 2026](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51781880128), GitHub Actions aprobó:
 
-Para definir el piloto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con el digest de imagen, el endpoint de salud, el tráfico esperado, las necesidades de persistencia y las referencias de red existentes. Licencia, implementación, precio y soporte se acuerdan por separado; el repositorio no incluye un servicio gestionado ni un SLA.
+- 14 pruebas de Python y HTTP, y seis pruebas de Terraform con un proveedor AWS simulado.
+- La instalación en Linux con `install.sh` en un equipo limpio.
+- Análisis de código, de secretos y de vulnerabilidades.
+- La construcción del contenedor de muestra, su arranque, la comprobación de que responde y su parada.
 
-<details>
-<summary><b>Qué incluye y qué falta acordar</b></summary>
+Las mismas comprobaciones se ejecutan en cada cambio.
 
-El candidato v1.0.0 reúne código, diagramas y documentación para una evaluación técnica y una implementación con alcance acordado.
+**Qué sigue pendiente.** Checkov, un analizador de seguridad para Terraform, registra 164 comprobaciones aprobadas y seis fallidas, sin omitir ninguna. La comprobación automática acepta solo esos [seis hallazgos documentados](VALIDATION.md#remaining-checkov-findings) y falla ante cualquier otro.
 
-| Incluido | Por acordar y validar para producción |
-| --- | --- |
-| CLI, perfiles y ejemplos | Compatibilidad, procedencia de imagen e incorporación |
-| Cuatro stacks y workflows | Red, IAM, capacidad y despliegue real |
-| Rutas, datos, escalamiento y monitoreo opcionales | Costos, hallazgos de seguridad y recuperación |
-| Diagramas, pruebas, guías y empaquetado con checksums | Licencia, traspaso operativo y soporte |
+**Qué no se ha desplegado ni probado en AWS.** Este código nunca se ha aplicado en una cuenta de AWS. Por eso no se ha probado:
 
-**Ruta de evaluación:** validar un perfil → mapear contenedores y recursos existentes → revisar seguridad y costos → acordar pruebas de despliegue y recuperación.
+- La creación de la infraestructura ni la descarga de imágenes desde AWS.
+- El acceso de GitHub a AWS (OIDC). Los workflows de entrega en AWS y de empaquetado no tienen ejecuciones registradas.
+- El escalamiento automático, la caída de una zona de disponibilidad ni la vuelta a una versión anterior.
+- El respaldo y la recuperación de datos.
 
-El ZIP determinista incluye fuentes, Terraform, documentación, pruebas, diagramas, manifiesto SHA-256 e inventario SPDX cuando se aporta. Cada release conserva su versión fija. Los términos de uso comercial y redistribución requieren acuerdo con el propietario.
+**Otros límites**
 
-</details>
+- No incluye despliegue blue/green ni firma de imágenes (Cosign).
+- Las versiones de los analizadores de Python están fijadas, pero no las de sus propias dependencias. Los resultados pueden variar con el tiempo.
+- Capacidad, disponibilidad, seguridad y recuperación deben probarse con tu aplicación y en tu cuenta antes de usarla en producción.
 
-## Autor y credenciales
+**Costos y seguridad.** Ejecutarla en tu computador no genera cargos de AWS. La herramienta comienza en Development Mode, que bloquea las operaciones en AWS antes de usar credenciales. Desplegarla sí generaría cargos para el dueño de la cuenta: lee antes la [estimación de costos](COST-ESTIMATION.md), las [notas de seguridad](SECURITY.md) y la [guía de despliegue](docs/DEPLOYMENT.md). Los planes que eliminan o reemplazan recursos se rechazan y requieren un procedimiento de recuperación aparte.
+
+[Registro completo de validación](VALIDATION.md)
+
+## Contacto
+
+**Siguiente paso: una revisión de tu despliegue en contenedores.** Puede empezar con un solo servicio. El resultado puede ser el cálculo de capacidad, una lista de riesgos y los cambios propuestos. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué imagen usas, cómo se comprueba su salud, el tráfico que esperas, si guarda datos y qué red ya tienes.
+
+Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
+
+[Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Qué cubre el código](PRODUCT.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión 1.0.0 (preliminar)](https://github.com/griffin-it-consulting/aws-container-platform/releases/tag/v1.0.0)
+
+**Licencia.** [Solo evaluación](LICENSE). Puedes leer el código y probarlo para evaluarlo. El uso comercial, el uso en producción y la redistribución requieren un acuerdo escrito con el autor. No es una licencia de código abierto.
+
+## Autor
 
 **Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
@@ -149,6 +155,6 @@ El ZIP determinista incluye fuentes, Terraform, documentación, pruebas, diagram
 
 <div align="center">
 
-← [02 DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Toda la serie](https://github.com/griffin-it-consulting#serie-de-arquitectura-aws) &nbsp;·&nbsp; [04 Serverless SaaS](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md) →
+Más demostraciones: [DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Serverless SaaS](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Ver todas](https://github.com/griffin-it-consulting)
 
 </div>
