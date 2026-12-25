@@ -109,9 +109,10 @@ The containers run on Amazon ECS Fargate, in private subnets and without public 
 
 **This is a demonstration with fictitious data.** The application, service names and configurations are examples. They do not come from a client, and this repository reports no client results.
 
-**What was checked.** On [24 December 2026](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51613917635), GitHub Actions passed:
+**What was checked.** On [25 December 2026](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51781880128), GitHub Actions passed:
 
-- 13 Python and HTTP tests, and six Terraform tests with a simulated AWS provider.
+- 14 Python and HTTP tests, and six Terraform tests with a simulated AWS provider.
+- Installation on Linux with `install.sh` on a clean machine.
 - Code, secret and vulnerability scans.
 - Building the sample container, starting it, checking that it responds, and stopping it.
 
@@ -128,7 +129,6 @@ The same checks run on every change.
 
 **Other limits**
 
-- The `install.sh` script has not been tested on Linux. The automated checks install the dependencies directly.
 - Blue/green deployment and image signing (Cosign) are not included.
 - The versions of the Python scanners are fixed, but those of their own dependencies are not. Results may vary over time.
 - Sizing, availability, security and recovery have to be tested with your application, in your account, before production use.

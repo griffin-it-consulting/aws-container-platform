@@ -109,9 +109,10 @@ Los contenedores se ejecutan en Amazon ECS Fargate, en subredes privadas y sin d
 
 **Esto es una demostración con datos ficticios.** La aplicación, los nombres de los servicios y las configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
 
-**Qué se validó.** El [24 de diciembre de 2026](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51613917635), GitHub Actions aprobó:
+**Qué se validó.** El [25 de diciembre de 2026](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51781880128), GitHub Actions aprobó:
 
-- 13 pruebas de Python y HTTP, y seis pruebas de Terraform con un proveedor AWS simulado.
+- 14 pruebas de Python y HTTP, y seis pruebas de Terraform con un proveedor AWS simulado.
+- La instalación en Linux con `install.sh` en un equipo limpio.
 - Análisis de código, de secretos y de vulnerabilidades.
 - La construcción del contenedor de muestra, su arranque, la comprobación de que responde y su parada.
 
@@ -128,7 +129,6 @@ Las mismas comprobaciones se ejecutan en cada cambio.
 
 **Otros límites**
 
-- El script `install.sh` no se ha probado en Linux. Las comprobaciones automáticas instalan las dependencias directamente.
 - No incluye despliegue blue/green ni firma de imágenes (Cosign).
 - Las versiones de los analizadores de Python están fijadas, pero no las de sus propias dependencias. Los resultados pueden variar con el tiempo.
 - Capacidad, disponibilidad, seguridad y recuperación deben probarse con tu aplicación y en tu cuenta antes de usarla en producción.

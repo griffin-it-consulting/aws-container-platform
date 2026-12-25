@@ -16,6 +16,13 @@ Local execution used Windows x86-64, Python 3.10.11 and Terraform 1.17.1. AWS pr
 | Checkov | 164 checks passed, six failed, zero skips, zero parsing errors. CI accepts only these six documented findings through [a baseline](security/checkov-baseline.json); any new finding still fails. |
 | Distribution | See the package and clean-install verification evidence beside the ZIP in `dist`. |
 
+## Hosted run, 25 December 2026
+
+[GitHub Actions run 51781880128](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51781880128) passed the same checks as the run below, with two differences:
+
+- 14 Python and HTTP tests passed. The new one checks that the installer needs no preinstalled package.
+- `scripts/install.sh` completed on a clean Ubuntu runner, followed by the `capacity` and `validate` commands. An [earlier run](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51781387369) of this test found that the installer failed on a clean machine because it loaded PyYAML before installing it. That defect is fixed.
+
 ## Hosted run, 24 December 2026
 
 [GitHub Actions run 51613917635](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51613917635) passed on commit `38856d7`, on Ubuntu 24.04 with Python 3.12.12 and Terraform 1.13.5. No AWS identity or API was used.
