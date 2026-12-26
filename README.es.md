@@ -8,7 +8,7 @@
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml)
 
-[Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[Evidencia](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
 
@@ -35,6 +35,38 @@ Es un ejemplo completo, con una aplicación de muestra, de cómo dejar esas deci
 | ¿Cómo se controlan los cambios? | Imágenes fijadas a una versión exacta y despliegues que exigen aprobar un plan concreto |
 | ¿Cuánto costará? | Una [estimación de costos](COST-ESTIMATION.md) con sus supuestos y lo que deja fuera |
 | ¿Qué sigue pendiente? | [Seis hallazgos de seguridad](VALIDATION.md#remaining-checkov-findings), a la vista y sin ocultar |
+
+## Probada en AWS
+
+**Las dos tareas de Fargate respondieron al balanceador.** El servicio devolvió `200` en `/`, `/health` y `/ready`, y `404` en una ruta inexistente. La prueba usó HTTP con acceso restringido a dos direcciones. No midió el rendimiento bajo carga.
+
+26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`856134d`](https://github.com/griffin-it-consulting/aws-container-platform/commit/856134da1a27ba1ee9b2e3c9f66c930c5279ec33)
+
+![CloudShell muestra dos destinos saludables y las respuestas de cuatro rutas HTTP tras el despliegue.](assets/aws-test/01-despliegue-y-pruebas.png)
+
+[Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>Resultados y capturas adicionales (5)</b></summary>
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Servicio | Dos contenedores Fargate en ejecución, ambos sanos detrás del balanceador |
+| Imagen | Construida, guardada en ECR e iniciada por su digest exacto |
+| Respuestas | `/`, `/health` y `/ready` devolvieron 200. Una ruta inexistente devolvió 404 |
+| Eliminación | 50 recursos creados y 50 eliminados |
+
+Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
+
+La primera línea conserva el fragmento de un error de política anterior. Las comprobaciones HTTP corresponden al servicio ya desplegado.
+
+- [Servicio de ECS con dos tareas](assets/aws-test/02-servicio-ecs.png)
+- [Tareas saludables](assets/aws-test/03-tareas-saludables.png)
+- [Balanceador](assets/aws-test/04-balanceador.png)
+- [Registro ECR. También aparece la demostración DevSecOps](assets/aws-test/05-registro-ecr.png)
+- [Retiro de recursos y comprobaciones finales](assets/aws-test/06-eliminado-y-comprobado.png)
+
+</details>
 
 ## Pruébala
 
@@ -105,50 +137,6 @@ Los contenedores se ejecutan en Amazon ECS Fargate, en subredes privadas y sin d
 
 </details>
 
-## Probada en AWS
-
-El 26 de diciembre de 2026 este código se desplegó en una cuenta de AWS del autor, se probó y se eliminó el mismo día. La prueba cubrió la red y el servicio de muestra, en el modo demo por HTTP y abierto solo a dos direcciones. Usó datos ficticios y no es un proyecto de un cliente.
-
-| Qué se probó | Resultado |
-| --- | --- |
-| Servicio | Dos contenedores Fargate en ejecución, ambos sanos detrás del balanceador |
-| Imagen | Construida, guardada en ECR e iniciada por su digest exacto |
-| Respuestas | `/`, `/health` y `/ready` devolvieron 200. Una ruta inexistente devolvió 404 |
-| Eliminación | 50 recursos creados y 50 eliminados |
-
-![Tareas saludables](assets/aws-test/03-tareas-saludables.png)
-
-<div align="center"><sub>Tareas saludables</sub></div>
-
-<details>
-<summary><b>Todos los pantallazos de la consola (6)</b></summary>
-
-Los recuadros grises ocultan el número de cuenta y el usuario.
-
-![Despliegue y respuestas](assets/aws-test/01-despliegue-y-pruebas.png)
-
-<div align="center"><sub>Despliegue y respuestas</sub></div>
-
-![Servicio de ECS con dos tareas](assets/aws-test/02-servicio-ecs.png)
-
-<div align="center"><sub>Servicio de ECS con dos tareas</sub></div>
-
-![Balanceador](assets/aws-test/04-balanceador.png)
-
-<div align="center"><sub>Balanceador</sub></div>
-
-![Registro ECR. También aparece la demostración DevSecOps](assets/aws-test/05-registro-ecr.png)
-
-<div align="center"><sub>Registro ECR. También aparece la demostración DevSecOps</sub></div>
-
-![Todo eliminado](assets/aws-test/06-eliminado-y-comprobado.png)
-
-<div align="center"><sub>Todo eliminado</sub></div>
-
-</details>
-
-Funcionó durante una prueba breve. Eso no la deja lista para producción. [Condiciones y registro completo](VALIDATION.md#aws-test--2026-12-26)
-
 ## Alcance
 
 **Esto es una demostración con datos ficticios.** La aplicación, los nombres de los servicios y las configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
@@ -184,7 +172,7 @@ Las mismas comprobaciones se ejecutan en cada cambio.
 
 ## Contacto
 
-**Siguiente paso: una revisión de tu despliegue en contenedores.** Puede empezar con un solo servicio. El resultado puede ser el cálculo de capacidad, una lista de riesgos y los cambios propuestos. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica qué imagen usas, cómo se comprueba su salud, el tráfico que esperas, si guarda datos y qué red ya tienes.
+**Siguiente paso: una revisión de tu despliegue en contenedores.** Puede empezar con un solo servicio. El resultado puede ser el cálculo de capacidad, una lista de riesgos y los cambios propuestos. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) e indica qué imagen usas, cómo se comprueba su salud, el tráfico que esperas, si guarda datos y qué red ya tienes.
 
 Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
 
@@ -194,7 +182,7 @@ Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye 
 
 ## Autor
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 

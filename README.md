@@ -8,7 +8,7 @@
 
 [![Check status](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml)
 
-[Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Test evidence](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
 
@@ -35,6 +35,38 @@ It is a worked example, using a sample application, of how those decisions can b
 | How are changes controlled? | Images pinned to an exact version, and deployments that require approval of one specific plan |
 | What will it cost? | A [cost estimate](COST-ESTIMATION.md) with its assumptions and what it leaves out |
 | What is still open? | [Six security findings](VALIDATION.md#remaining-checkov-findings), listed rather than hidden |
+
+## Tested in AWS
+
+**Both Fargate targets passed the load balancer health check.** The service returned `200` for `/`, `/health` and `/ready`, and `404` for an unknown route. The test used HTTP from two allowed addresses. It did not measure performance under load.
+
+26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`856134d`](https://github.com/griffin-it-consulting/aws-container-platform/commit/856134da1a27ba1ee9b2e3c9f66c930c5279ec33)
+
+![CloudShell shows two healthy targets and four HTTP responses after deployment.](assets/aws-test/01-despliegue-y-pruebas.png)
+
+[Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>Results and supporting screenshots (5)</b></summary>
+
+| What was tested | Result |
+| --- | --- |
+| Service | Two Fargate containers running, both healthy behind the load balancer |
+| Image | Built, stored in ECR and started by its exact digest |
+| Responses | `/`, `/health` and `/ready` returned 200. An unknown path returned 404 |
+| Removal | 50 resources created and 50 deleted |
+
+The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
+
+The first line retains part of an earlier policy error. The HTTP checks below it refer to the deployed service.
+
+- [ECS service with two tasks](assets/aws-test/02-servicio-ecs.png)
+- [Healthy tasks](assets/aws-test/03-tareas-saludables.png)
+- [Load balancer](assets/aws-test/04-balanceador.png)
+- [ECR registry. It also shows the DevSecOps demonstration](assets/aws-test/05-registro-ecr.png)
+- [Resource cleanup and final checks](assets/aws-test/06-eliminado-y-comprobado.png)
+
+</details>
 
 ## Try it
 
@@ -105,50 +137,6 @@ The containers run on Amazon ECS Fargate, in private subnets and without public 
 
 </details>
 
-## Tested in AWS
-
-On 26 December 2026 this code was deployed in the author's own AWS account, tested and deleted the same day. The test covered the network and the sample service, in the HTTP demo mode and open to two addresses only. It used fictitious data and is not a client project.
-
-| What was tested | Result |
-| --- | --- |
-| Service | Two Fargate containers running, both healthy behind the load balancer |
-| Image | Built, stored in ECR and started by its exact digest |
-| Responses | `/`, `/health` and `/ready` returned 200. An unknown path returned 404 |
-| Removal | 50 resources created and 50 deleted |
-
-![Healthy tasks](assets/aws-test/03-tareas-saludables.png)
-
-<div align="center"><sub>Healthy tasks</sub></div>
-
-<details>
-<summary><b>All the console screenshots (6)</b></summary>
-
-The console is in Spanish. Grey boxes hide the account number and user.
-
-![Deployment and responses](assets/aws-test/01-despliegue-y-pruebas.png)
-
-<div align="center"><sub>Deployment and responses</sub></div>
-
-![ECS service with two tasks](assets/aws-test/02-servicio-ecs.png)
-
-<div align="center"><sub>ECS service with two tasks</sub></div>
-
-![Load balancer](assets/aws-test/04-balanceador.png)
-
-<div align="center"><sub>Load balancer</sub></div>
-
-![ECR registry. It also shows the DevSecOps demonstration](assets/aws-test/05-registro-ecr.png)
-
-<div align="center"><sub>ECR registry. It also shows the DevSecOps demonstration</sub></div>
-
-![Everything deleted](assets/aws-test/06-eliminado-y-comprobado.png)
-
-<div align="center"><sub>Everything deleted</sub></div>
-
-</details>
-
-It worked during a short test. That does not make it ready for production. [Conditions and full record](VALIDATION.md#aws-test--2026-12-26)
-
 ## Scope
 
 **This is a demonstration with fictitious data.** The application, service names and configurations are examples. They do not come from a client, and this repository reports no client results.
@@ -184,7 +172,7 @@ The same checks run on every change.
 
 ## Contact
 
-**Next step: a review of your container deployment.** It can start with a single service. The result can be the capacity calculation, a list of risks and the proposed changes. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say which image you run, how its health is checked, the traffic you expect, whether it stores data, and which network you already have.
+**Next step: a review of your container deployment.** It can start with a single service. The result can be the capacity calculation, a list of risks and the proposed changes. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say which image you run, how its health is checked, the traffic you expect, whether it stores data, and which network you already have.
 
 Scope, price and support are agreed separately. This repository includes no managed service or service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
 
@@ -194,7 +182,7 @@ Scope, price and support are agreed separately. This repository includes no mana
 
 ## Author
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
