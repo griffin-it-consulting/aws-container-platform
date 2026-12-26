@@ -1,5 +1,28 @@
 # Validation
 
+## AWS test — 2026-12-26
+
+Commit `856134d` was deployed with Terraform from AWS CloudShell in the author's own account, in us-east-1, then tested and deleted the same day. The test covered the network and the sample service, in the HTTP demo mode and open to two addresses only. 50 resources were created and 50 deleted.
+
+**Differences from the published code.** The test copy used local state and turned off the deletion protections so that everything could be removed. It ran the HTTP demo mode instead of HTTPS.
+
+| What was tested | Result |
+| --- | --- |
+| Service | Two Fargate containers running, both healthy behind the load balancer |
+| Image | Built, stored in ECR and started by its exact digest |
+| Responses | `/`, `/health` and `/ready` returned 200. An unknown path returned 404 |
+| Removal | 50 resources created and 50 deleted |
+
+**Not tested in AWS**
+
+- HTTPS on the load balancer.
+- The bootstrap, RDS databases, EFS storage or NAT.
+- GitHub sign-in to AWS (OIDC). The AWS delivery and packaging workflows have no recorded runs.
+- Automatic scaling, failure of an Availability Zone, and return to a previous version.
+- Backup and recovery of data.
+
+The cost of the test was not measured. [Screenshots](README.md#tested-in-aws)
+
 ## Local run, 4 December 2026
 
 Local execution used Windows x86-64, Python 3.10.11 and Terraform 1.17.1. AWS provider 6.3.0 is pinned by the previously verified cross-platform lock. Infrastructure tests used an isolated local provider mirror, backend-disabled init and a mock AWS provider. No live AWS identity or API was used.
@@ -35,7 +58,7 @@ Local execution used Windows x86-64, Python 3.10.11 and Terraform 1.17.1. AWS pr
 | Checkov | Passed against the baseline of six documented findings. |
 | Reference container | Docker build and Trivy image scan passed at high/critical thresholds. The container started with a read-only filesystem, answered `/ready` and stopped with exit code 0. |
 
-The AWS delivery and packaging workflows have no recorded runs. The `install.sh` script was not part of this run. Live AWS deployment, OIDC federation, image pull from AWS, autoscaling, failover, rollback and data recovery remain untested.
+The AWS delivery and packaging workflows have no recorded runs. The `install.sh` script was not part of this run. This run did not test live AWS deployment or image pull from AWS; see the AWS test above. OIDC federation, autoscaling, failover, rollback and data recovery remain untested.
 
 ## Remaining Checkov findings
 
@@ -45,7 +68,7 @@ The AWS delivery and packaging workflows have no recorded runs. The `install.sh`
 | CKV2_AWS_18 | EFS backup depends on a buyer-supplied AWS Backup vault and role. Configure a plan when EFS retention objectives require it. |
 | CKV2_AWS_76 | The ALB can attach a customer-owned regional WAF ACL. Its managed rules need buyer acceptance. |
 | CKV_AWS_378 | Target group traffic uses HTTP within VPC security groups. Production ingress uses HTTPS; strict end-to-end TLS needs further runtime work. |
-| CKV2_AWS_5 | The shared foundation task security group is attached to ECS at the Runtime stack boundary. Checkov did not trace that attachment across the independent contract; AWS verification remains pending. |
+| CKV2_AWS_5 | The shared foundation task security group is attached to ECS at the Runtime stack boundary. Checkov did not trace that attachment across the independent contract; in the AWS test the service ran and answered through the load balancer. |
 | CKV_AWS_144 | State versioning and KMS are enabled. Cross-region replication is not provisioned by the bootstrap stack and needs a separate recovery decision. |
 
 RDS findings from the first scan were resolved with enhanced monitoring, IAM database authentication, a query logging parameter group and an explicit forced TLS parameter. Scan results depend on tool versions and advisory feeds. Rules were not suppressed to make the report pass.

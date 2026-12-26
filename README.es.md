@@ -105,6 +105,50 @@ Los contenedores se ejecutan en Amazon ECS Fargate, en subredes privadas y sin d
 
 </details>
 
+## Probada en AWS
+
+El 26 de diciembre de 2026 este código se desplegó en una cuenta de AWS del autor, se probó y se eliminó el mismo día. La prueba cubrió la red y el servicio de muestra, en el modo demo por HTTP y abierto solo a dos direcciones. Usó datos ficticios y no es un proyecto de un cliente.
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Servicio | Dos contenedores Fargate en ejecución, ambos sanos detrás del balanceador |
+| Imagen | Construida, guardada en ECR e iniciada por su digest exacto |
+| Respuestas | `/`, `/health` y `/ready` devolvieron 200. Una ruta inexistente devolvió 404 |
+| Eliminación | 50 recursos creados y 50 eliminados |
+
+![Tareas saludables](assets/aws-test/03-tareas-saludables.png)
+
+<div align="center"><sub>Tareas saludables</sub></div>
+
+<details>
+<summary><b>Todos los pantallazos de la consola (6)</b></summary>
+
+Los recuadros grises ocultan el número de cuenta y el usuario.
+
+![Despliegue y respuestas](assets/aws-test/01-despliegue-y-pruebas.png)
+
+<div align="center"><sub>Despliegue y respuestas</sub></div>
+
+![Servicio de ECS con dos tareas](assets/aws-test/02-servicio-ecs.png)
+
+<div align="center"><sub>Servicio de ECS con dos tareas</sub></div>
+
+![Balanceador](assets/aws-test/04-balanceador.png)
+
+<div align="center"><sub>Balanceador</sub></div>
+
+![Registro ECR. También aparece la demostración DevSecOps](assets/aws-test/05-registro-ecr.png)
+
+<div align="center"><sub>Registro ECR. También aparece la demostración DevSecOps</sub></div>
+
+![Todo eliminado](assets/aws-test/06-eliminado-y-comprobado.png)
+
+<div align="center"><sub>Todo eliminado</sub></div>
+
+</details>
+
+Funcionó durante una prueba breve. Eso no la deja lista para producción. [Condiciones y registro completo](VALIDATION.md#aws-test--2026-12-26)
+
 ## Alcance
 
 **Esto es una demostración con datos ficticios.** La aplicación, los nombres de los servicios y las configuraciones son ejemplos. No provienen de un cliente y este repositorio no presenta resultados de clientes.
@@ -120,9 +164,10 @@ Las mismas comprobaciones se ejecutan en cada cambio.
 
 **Qué sigue pendiente.** Checkov, un analizador de seguridad para Terraform, registra 164 comprobaciones aprobadas y seis fallidas, sin omitir ninguna. La comprobación automática acepta solo esos [seis hallazgos documentados](VALIDATION.md#remaining-checkov-findings) y falla ante cualquier otro.
 
-**Qué no se ha desplegado ni probado en AWS.** Este código nunca se ha aplicado en una cuenta de AWS. Por eso no se ha probado:
+**Qué no se ha probado en AWS**
 
-- La creación de la infraestructura ni la descarga de imágenes desde AWS.
+- HTTPS en el balanceador.
+- El bootstrap, las bases de datos RDS, el almacenamiento EFS ni el NAT.
 - El acceso de GitHub a AWS (OIDC). Los workflows de entrega en AWS y de empaquetado no tienen ejecuciones registradas.
 - El escalamiento automático, la caída de una zona de disponibilidad ni la vuelta a una versión anterior.
 - El respaldo y la recuperación de datos.

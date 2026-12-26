@@ -105,6 +105,50 @@ The containers run on Amazon ECS Fargate, in private subnets and without public 
 
 </details>
 
+## Tested in AWS
+
+On 26 December 2026 this code was deployed in the author's own AWS account, tested and deleted the same day. The test covered the network and the sample service, in the HTTP demo mode and open to two addresses only. It used fictitious data and is not a client project.
+
+| What was tested | Result |
+| --- | --- |
+| Service | Two Fargate containers running, both healthy behind the load balancer |
+| Image | Built, stored in ECR and started by its exact digest |
+| Responses | `/`, `/health` and `/ready` returned 200. An unknown path returned 404 |
+| Removal | 50 resources created and 50 deleted |
+
+![Healthy tasks](assets/aws-test/03-tareas-saludables.png)
+
+<div align="center"><sub>Healthy tasks</sub></div>
+
+<details>
+<summary><b>All the console screenshots (6)</b></summary>
+
+The console is in Spanish. Grey boxes hide the account number and user.
+
+![Deployment and responses](assets/aws-test/01-despliegue-y-pruebas.png)
+
+<div align="center"><sub>Deployment and responses</sub></div>
+
+![ECS service with two tasks](assets/aws-test/02-servicio-ecs.png)
+
+<div align="center"><sub>ECS service with two tasks</sub></div>
+
+![Load balancer](assets/aws-test/04-balanceador.png)
+
+<div align="center"><sub>Load balancer</sub></div>
+
+![ECR registry. It also shows the DevSecOps demonstration](assets/aws-test/05-registro-ecr.png)
+
+<div align="center"><sub>ECR registry. It also shows the DevSecOps demonstration</sub></div>
+
+![Everything deleted](assets/aws-test/06-eliminado-y-comprobado.png)
+
+<div align="center"><sub>Everything deleted</sub></div>
+
+</details>
+
+It worked during a short test. That does not make it ready for production. [Conditions and full record](VALIDATION.md#aws-test--2026-12-26)
+
 ## Scope
 
 **This is a demonstration with fictitious data.** The application, service names and configurations are examples. They do not come from a client, and this repository reports no client results.
@@ -120,9 +164,10 @@ The same checks run on every change.
 
 **What remains open.** Checkov, a Terraform security scanner, reports 164 checks passed and six failed, with none skipped. The automated check accepts only those [six documented findings](VALIDATION.md#remaining-checkov-findings) and fails on any new one.
 
-**What has not been deployed or tested in AWS.** This code has never been applied to an AWS account. The following is therefore untested:
+**What has not been tested in AWS**
 
-- Creating the infrastructure and pulling images from AWS.
+- HTTPS on the load balancer.
+- The bootstrap, RDS databases, EFS storage or NAT.
 - GitHub sign-in to AWS (OIDC). The AWS delivery and packaging workflows have no recorded runs.
 - Automatic scaling, failure of an Availability Zone, and return to a previous version.
 - Backup and recovery of data.

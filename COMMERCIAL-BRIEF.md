@@ -33,7 +33,7 @@ Do not send passwords, access keys or customer data. You keep control of your ac
 
 ## What is tested and what is not
 
-The capacity calculation works locally. In GitHub Actions, 14 Python and HTTP tests, six Terraform mock tests, and the start and stop of the sample container pass. Nothing has been deployed to AWS. Checkov keeps [six documented findings](VALIDATION.md#remaining-checkov-findings). [Validation record](VALIDATION.md)
+The capacity calculation works locally. In GitHub Actions, 14 Python and HTTP tests, six Terraform mock tests, and the start and stop of the sample container pass. The network and the sample service were deployed once in the author's AWS account, tested over HTTP and deleted the same day. Checkov keeps [six documented findings](VALIDATION.md#remaining-checkov-findings). [Validation record](VALIDATION.md)
 
 ## What is not included
 
