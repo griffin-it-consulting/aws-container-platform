@@ -33,7 +33,7 @@ No envíes contraseñas, claves de acceso ni datos de clientes. Tú conservas el
 
 ## Qué está probado y qué no
 
-El cálculo de capacidad funciona en local. En GitHub Actions pasan 14 pruebas de Python y HTTP, seis pruebas de Terraform simuladas y el arranque y la parada del contenedor de muestra. Nada se ha desplegado en AWS. Checkov mantiene [seis hallazgos documentados](VALIDATION.md#remaining-checkov-findings). [Registro de validación](VALIDATION.md)
+El cálculo de capacidad funciona en local. En GitHub Actions pasan 14 pruebas de Python y HTTP, seis pruebas de Terraform simuladas y el arranque y la parada del contenedor de muestra. La red y el servicio de muestra se desplegaron una vez en una cuenta de AWS del autor, se probaron por HTTP y se eliminaron el mismo día. Checkov mantiene [seis hallazgos documentados](VALIDATION.md#remaining-checkov-findings). [Registro de validación](VALIDATION.md)
 
 ## Qué queda fuera
 
