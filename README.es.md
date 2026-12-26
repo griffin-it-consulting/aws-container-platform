@@ -46,6 +46,10 @@ Es un ejemplo completo, con una aplicación de muestra, de cómo dejar esas deci
 
 [Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
 
+**GitHub Actions** · [Construcción, arranque y apagado del contenedor de referencia](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51960439846) · [61fc817](https://github.com/griffin-it-consulting/aws-container-platform/commit/61fc817f08a8154fe86893f77ce840157eec055c)
+
+Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
+
 <details>
 <summary><b>Resultados y capturas adicionales (5)</b></summary>
 
@@ -107,11 +111,17 @@ El comando `validate` comprueba la configuración y ejecuta las pruebas de Pytho
 
 ## Arquitectura
 
-![Arquitectura AWS con contenedores Fargate privados, entrega controlada y servicios de datos opcionales](architecture/diagrams/high-level.png)
+![Ruta de la solicitud · demostración HTTP. Cliente de prueba → Application LB → ECS Fargate. Distribución de la imagen · por digest. Amazon ECR → Amazon ECS → Fargate.](assets/architecture-es.svg)
+
+**¿Qué demuestra una respuesta correcta?** El balanceador detectó dos destinos saludables. Las rutas de salud y disponibilidad devolvieron `200`. La prueba no midió la capacidad bajo carga.
+
+**Próxima validación.** Retirar una tarea en un entorno de prueba y medir errores, latencia p95 y tiempo de recuperación durante el reemplazo.
+
+[Vista de arquitectura](assets/architecture-es.svg) · [Código](terraform/stacks/runtime/main.tf) · [Integración](terraform/modules/service/main.tf) · [Ver captura relacionada](assets/aws-test/03-tareas-saludables.png)
 
 Los contenedores se ejecutan en Amazon ECS Fargate, en subredes privadas y sin direcciones IP públicas. Los usuarios llegan a ellos por un balanceador opcional, que puede usar HTTPS, un nombre de dominio y un firewall de aplicaciones web. La base de datos PostgreSQL (RDS) y los archivos compartidos (EFS) son opcionales y quedan en subredes separadas.
 
-[12 diagramas](architecture/diagrams/README.md) · [Decisiones de diseño](ARCHITECTURE-DECISIONS.md) · [Modelo de amenazas](architecture/threat-model/README.md)
+[12 diagramas](architecture/diagrams/README.md) · [Decisiones de diseño](ARCHITECTURE-DECISIONS.md) · [Modelo de amenazas](architecture/threat-model/README.md) · [Vista general](architecture/diagrams/high-level.png)
 
 <details>
 <summary><b>Detalles técnicos</b></summary>

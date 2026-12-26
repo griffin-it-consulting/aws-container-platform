@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 482" width="1000" height="482" role="img" aria-labelledby="title desc">
+<title id="title">Container Platform · AWS test</title>
+<desc id="desc">Request path · HTTP demo. Test client → Application LB → ECS Fargate. Image delivery · pinned digest. Amazon ECR → Amazon ECS → Fargate</desc>
+<rect width="1000" height="482" rx="16" fill="#0b1320"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<path d="M32 82H968" stroke="#2e3d51"/>
+<text x="32" y="54" font-size="32" font-weight="700" fill="#f5f7fb">Container Platform</text>
+<text x="968" y="49" text-anchor="end" font-size="16" font-weight="600" letter-spacing="2" fill="#eebd6b">GF–03  /  ARCHITECTURE</text>
+<text x="32" y="122" font-size="20" font-weight="700" fill="#65dec7">01</text><text x="74" y="122" font-weight="600" font-size="20" fill="#dce6f3">Request path · HTTP demo</text>
+<g transform="translate(32 141)">
+  <rect width="284" height="115" rx="10" stroke="#40536b" fill="#131f30"/>
+  <path d="M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21V19Q4 14 12 14Q20 14 20 19V21" transform="translate(16 24)" stroke="#65dec7" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="44" font-size="22" font-weight="700" fill="#ffffff">Test client</text>
+  <text x="16" y="85" font-size="18" fill="#bfcdde">Two allowed IPs</text>
+</g>
+<g transform="translate(322 199)" stroke="#65dec7" stroke-width="2" fill="none"><path d="M0 0H28"/><path d="M21 -6L28 0L21 6"/></g>
+<g transform="translate(358 141)">
+  <rect width="284" height="115" rx="10" stroke="#40536b" fill="#131f30"/>
+  <path d="M3 6H18M14 2L18 6L14 10M21 18H6M10 14L6 18L10 22" transform="translate(16 24)" stroke="#65dec7" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="44" font-size="22" font-weight="700" fill="#ffffff">Application LB</text>
+  <text x="16" y="85" font-size="18" fill="#bfcdde">Health checks</text>
+</g>
+<g transform="translate(648 199)" stroke="#65dec7" stroke-width="2" fill="none"><path d="M0 0H28"/><path d="M21 -6L28 0L21 6"/></g>
+<g transform="translate(684 141)">
+  <rect width="284" height="115" rx="10" stroke="#40536b" fill="#131f30"/>
+  <path d="M12 2L21 7V17L12 22L3 17V7ZM3 7L12 12L21 7M12 12V22" transform="translate(16 24)" stroke="#65dec7" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="44" font-size="22" font-weight="700" fill="#ffffff">ECS Fargate</text>
+  <text x="16" y="85" font-size="18" fill="#bfcdde">Two healthy tasks</text>
+</g>
+<text x="32" y="306" font-size="20" font-weight="700" fill="#f4bd66">02</text><text x="74" y="306" font-weight="600" font-size="20" fill="#dce6f3">Image delivery · pinned digest</text>
+<g transform="translate(32 325)">
+  <rect width="284" height="115" rx="10" stroke="#40536b" fill="#131f30"/>
+  <path d="M12 3L22 8L12 13L2 8ZM2 12L12 17L22 12M2 16L12 21L22 16" transform="translate(16 24)" stroke="#f4bd66" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="44" font-size="22" font-weight="700" fill="#ffffff">Amazon ECR</text>
+  <text x="16" y="85" font-size="18" fill="#bfcdde">Service image</text>
+</g>
+<g transform="translate(322 383)" stroke="#f4bd66" stroke-width="2" fill="none"><path d="M0 0H28"/><path d="M21 -6L28 0L21 6"/></g>
+<g transform="translate(358 325)">
+  <rect width="284" height="115" rx="10" stroke="#40536b" fill="#131f30"/>
+  <path d="M5 2H14L19 7V22H5ZM14 2V7H19M9 12H15M9 16H15" transform="translate(16 24)" stroke="#f4bd66" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="44" font-size="22" font-weight="700" fill="#ffffff">Amazon ECS</text>
+  <text x="16" y="85" font-size="18" fill="#bfcdde">Task definition</text>
+</g>
+<g transform="translate(648 383)" stroke="#f4bd66" stroke-width="2" fill="none"><path d="M0 0H28"/><path d="M21 -6L28 0L21 6"/></g>
+<g transform="translate(684 325)">
+  <rect width="284" height="115" rx="10" stroke="#40536b" fill="#131f30"/>
+  <path d="M12 2L21 7V17L12 22L3 17V7ZM3 7L12 12L21 7M12 12V22" transform="translate(16 24)" stroke="#f4bd66" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="44" font-size="22" font-weight="700" fill="#ffffff">Fargate</text>
+  <text x="16" y="85" font-size="18" fill="#bfcdde">Private subnets</text>
+</g>
+</g>
+</svg>

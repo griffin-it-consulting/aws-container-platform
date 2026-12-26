@@ -46,6 +46,10 @@ It is a worked example, using a sample application, of how those decisions can b
 
 [Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
 
+**GitHub Actions** · [Reference container build, health and shutdown](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51960439846) · [61fc817](https://github.com/griffin-it-consulting/aws-container-platform/commit/61fc817f08a8154fe86893f77ce840157eec055c)
+
+These checks deploy no resources. The CloudShell screenshot records a separate test.
+
 <details>
 <summary><b>Results and supporting screenshots (5)</b></summary>
 
@@ -107,11 +111,17 @@ The `validate` command checks the configuration and runs the Python tests. To ch
 
 ## Architecture
 
-![AWS architecture with private Fargate containers, a controlled delivery path and optional data services](architecture/diagrams/high-level.png)
+![Request path · HTTP demo. Test client → Application LB → ECS Fargate. Image delivery · pinned digest. Amazon ECR → Amazon ECS → Fargate.](assets/architecture-en.svg)
+
+**What does a healthy response establish?** The load balancer reported two healthy targets. Health and readiness returned `200`. Capacity under load remains unmeasured.
+
+**Next validation.** Remove one task in staging and record errors, p95 latency and recovery time while ECS replaces it.
+
+[Architecture view](assets/architecture-en.svg) · [Source](terraform/stacks/runtime/main.tf) · [Integration](terraform/modules/service/main.tf) · [Related screenshot](assets/aws-test/03-tareas-saludables.png)
 
 The containers run on Amazon ECS Fargate, in private subnets and without public IP addresses. Users reach them through an optional load balancer, which can use HTTPS, a domain name and a web application firewall. A PostgreSQL database (RDS) and shared files (EFS) are optional and are kept in separate subnets.
 
-[12 diagrams](architecture/diagrams/README.md) · [Design decisions](ARCHITECTURE-DECISIONS.md) · [Threat model](architecture/threat-model/README.md)
+[12 diagrams](architecture/diagrams/README.md) · [Design decisions](ARCHITECTURE-DECISIONS.md) · [Threat model](architecture/threat-model/README.md) · [Overview](architecture/diagrams/high-level.png)
 
 <details>
 <summary><b>Technical details</b></summary>
