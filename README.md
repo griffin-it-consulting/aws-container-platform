@@ -1,28 +1,30 @@
 <div align="center">
 
-<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.png" alt="AWS Container Platform" width="100%"></a>
+<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.png" alt="AWS 03/07 · AWS Container Platform" width="100%"></a>
 
 # AWS Container Platform
 
-**Check that an ECS Fargate API serves traffic and responds correctly to health checks.**
+**How do you verify that an ECS service can receive traffic through its load balancer?**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml)
 
-[Test evidence (6)](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Español](README.es.md) · [Test evidence (6)](#tested-in-aws) · [Architecture](#architecture) · [Try it](#try-it) · [Scope](#scope) · [Contact](#contact)
 
 </div>
 
 ## Tested in AWS
 
+**Two Fargate tasks** passed their health checks. Both `/health` and `/ready` returned **HTTP 200**. [Screenshot](assets/aws-test/01-despliegue-y-pruebas.png)
+
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`856134d`](https://github.com/griffin-it-consulting/aws-container-platform/commit/856134da1a27ba1ee9b2e3c9f66c930c5279ec33)
 
-| Check | Evidence | Source |
-| --- | --- | --- |
-| Test | Two healthy Fargate tasks. Health endpoints returned 200. | [Screenshot](assets/aws-test/01-despliegue-y-pruebas.png) |
-| Result | A missing route returned 404. The image was pinned by ECR digest. | [Record](VALIDATION.md#aws-test--2026-12-26) |
-| Cleanup | 50 resources created and 50 removed with Terraform. | [Screenshot](assets/aws-test/06-eliminado-y-comprobado.png) |
-| Security | Checkov, Gitleaks and Trivy. The reference report documents 6 failed Checkov checks. | [Scan](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/52077167005) · [Findings](VALIDATION.md#remaining-checkov-findings) |
-| Limit | The test used restricted HTTP. Latency and recovery under load remain unmeasured. | [Scope](#scope) |
+| Check | Observed result and evidence |
+| --- | --- |
+| **Routing** | A missing route returned 404. The image was pinned by ECR digest. [Record](VALIDATION.md#aws-test--2026-12-26) |
+| **Cleanup** | 50 resources created and 50 removed with Terraform. [Screenshot](assets/aws-test/06-eliminado-y-comprobado.png) |
+| **Security** | Checkov, Gitleaks and Trivy. The reference report documents 6 failed Checkov checks. [Scan](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/52077167005) · [Findings](VALIDATION.md#remaining-checkov-findings) |
+
+> **Test boundary.** The test used restricted HTTP. Latency and recovery under load remain unmeasured. [Scope](#scope)
 
 [Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
 
@@ -141,6 +143,8 @@ It is a worked example, using a sample application, of how those decisions can b
 
 ## Try it
 
+Calculate CPU and memory for the sample services, then validate the configuration locally.
+
 <details>
 <summary><b>Run the local test step by step</b></summary>
 
@@ -183,6 +187,8 @@ The `validate` command checks the configuration and runs the Python tests. To ch
 
 ## Scope
 
+[Full validation record](VALIDATION.md) · Coverage, risks and open checks
+
 <details>
 <summary><b>Coverage, previous checks and limitations</b></summary>
 
@@ -215,28 +221,38 @@ The same checks run on every change.
 
 **Costs and safety.** Running it locally creates no AWS charges. The tool starts in Development Mode, which blocks AWS operations before it uses credentials. Deploying it would create charges for the account owner: read the [cost estimate](COST-ESTIMATION.md), [security notes](SECURITY.md) and [deployment guide](docs/DEPLOYMENT.md) first. Plans that delete or replace resources are rejected and need a separate recovery procedure.
 
-[Full validation record](VALIDATION.md)
-
 </details>
 
 ## Contact
 
-**Next step: a review of your container deployment.** It can start with a single service. The result can be the capacity calculation, a list of risks and the proposed changes. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say which image you run, how its health is checked, the traffic you expect, whether it stores data, and which network you already have.
+Start with one service, its peak traffic and a latency target.
 
-Scope, price and support are agreed separately. This repository includes no managed service or service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
+**[Request a review](https://griffin-it-consulting.github.io/?lang=en#contacto)** · [Email](mailto:emanuelgm1998@gmail.com)
 
-[Proposed pilot](COMMERCIAL-BRIEF.md) · [What the code covers](PRODUCT.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Version 1.0.0 (pre-release)](https://github.com/griffin-it-consulting/aws-container-platform/releases/tag/v1.0.0)
+[Proposed pilot](COMMERCIAL-BRIEF.md) · [What the code covers](PRODUCT.md) · [Compare solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Version 1.0.0 (pre-release)](https://github.com/griffin-it-consulting/aws-container-platform/releases/tag/v1.0.0)
 
 **License.** [Evaluation only](LICENSE). You may read the code and try it in order to evaluate it. Commercial use, production use and redistribution require a written agreement with the author. This is not an open source license.
 
+Scope, price and support are agreed separately. This repository includes no managed service or service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
+
 ## Author
 
-**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) · [Griffin IT Consulting](https://griffin-it-consulting.github.io/?lang=en)
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
+<p>
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" alt="" height="30" align="middle">&nbsp; AWS Certified Developer – Associate</a><br>
+<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" alt="" height="30" align="middle">&nbsp; CompTIA Security+ ce</a><br>
+<a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/amd-rocm-associate.png" alt="" height="30" align="middle">&nbsp; AMD ROCm Certified Associate</a>
+</p>
+
+<p>
+<a href="https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly"><img src="assets/credly.png" alt="Credly by Pearson" height="17" align="middle"></a>
+</p>
+
+---
 
 <div align="center">
 
-More demonstrations: [DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform) &nbsp;·&nbsp; [Serverless SaaS](https://github.com/griffin-it-consulting/aws-serverless-saas-platform) &nbsp;·&nbsp; [See all](https://github.com/griffin-it-consulting)
+[02 · DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform) &nbsp; → &nbsp; **03 / 07** &nbsp; → &nbsp; [04 · Serverless SaaS](https://github.com/griffin-it-consulting/aws-serverless-saas-platform)
 
 </div>
