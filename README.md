@@ -8,9 +8,52 @@
 
 [![Check status](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml)
 
-[Test evidence](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Test evidence (6)](#tested-in-aws) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
+
+## Tested in AWS
+
+**Both Fargate targets passed the load balancer health check.** The service returned `200` for `/`, `/health` and `/ready`, and `404` for an unknown route. The test used HTTP from two allowed addresses. It did not measure performance under load.
+
+26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`856134d`](https://github.com/griffin-it-consulting/aws-container-platform/commit/856134da1a27ba1ee9b2e3c9f66c930c5279ec33)
+
+![CloudShell shows two healthy targets and four HTTP responses after deployment.](assets/aws-test/01-despliegue-y-pruebas.png)
+
+<table>
+<tr>
+<td valign="top"><a href="assets/aws-test/03-tareas-saludables.png"><img alt="Healthy tasks" width="400" src="assets/aws-test/03-tareas-saludables.png"></a><br><sub>Healthy tasks</sub></td>
+<td valign="top"><a href="assets/aws-test/04-balanceador.png"><img alt="Load balancer" width="400" src="assets/aws-test/04-balanceador.png"></a><br><sub>Load balancer</sub></td>
+</tr>
+</table>
+
+[Web gallery (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform) · [Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
+**GitHub Actions** · [Reference container build, health and shutdown](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51960439846) · [61fc817](https://github.com/griffin-it-consulting/aws-container-platform/commit/61fc817f08a8154fe86893f77ce840157eec055c)
+
+These checks deploy no resources. The CloudShell screenshot records a separate test.
+
+<details>
+<summary><b>View results and test scope</b></summary>
+
+| What was tested | Result |
+| --- | --- |
+| Service | Two Fargate containers running, both healthy behind the load balancer |
+| Image | Built, stored in ECR and started by its exact digest |
+| Responses | `/`, `/health` and `/ready` returned 200. An unknown path returned 404 |
+| Removal | 50 resources created and 50 deleted |
+
+The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
+
+The first line retains part of an earlier policy error. The HTTP checks below it refer to the deployed service.
+
+**Additional screenshots**
+
+- [ECS service with two tasks](assets/aws-test/02-servicio-ecs.png)
+- [ECR registry. It also shows the DevSecOps demonstration](assets/aws-test/05-registro-ecr.png)
+- [Resource cleanup and final checks](assets/aws-test/06-eliminado-y-comprobado.png)
+
+</details>
 
 ## The problem
 
@@ -35,42 +78,6 @@ It is a worked example, using a sample application, of how those decisions can b
 | How are changes controlled? | Images pinned to an exact version, and deployments that require approval of one specific plan |
 | What will it cost? | A [cost estimate](COST-ESTIMATION.md) with its assumptions and what it leaves out |
 | What is still open? | [Six security findings](VALIDATION.md#remaining-checkov-findings), listed rather than hidden |
-
-## Tested in AWS
-
-**Both Fargate targets passed the load balancer health check.** The service returned `200` for `/`, `/health` and `/ready`, and `404` for an unknown route. The test used HTTP from two allowed addresses. It did not measure performance under load.
-
-26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`856134d`](https://github.com/griffin-it-consulting/aws-container-platform/commit/856134da1a27ba1ee9b2e3c9f66c930c5279ec33)
-
-![CloudShell shows two healthy targets and four HTTP responses after deployment.](assets/aws-test/01-despliegue-y-pruebas.png)
-
-[Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Reference container build, health and shutdown](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51960439846) · [61fc817](https://github.com/griffin-it-consulting/aws-container-platform/commit/61fc817f08a8154fe86893f77ce840157eec055c)
-
-These checks deploy no resources. The CloudShell screenshot records a separate test.
-
-<details>
-<summary><b>Results and supporting screenshots (5)</b></summary>
-
-| What was tested | Result |
-| --- | --- |
-| Service | Two Fargate containers running, both healthy behind the load balancer |
-| Image | Built, stored in ECR and started by its exact digest |
-| Responses | `/`, `/health` and `/ready` returned 200. An unknown path returned 404 |
-| Removal | 50 resources created and 50 deleted |
-
-The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
-
-The first line retains part of an earlier policy error. The HTTP checks below it refer to the deployed service.
-
-- [ECS service with two tasks](assets/aws-test/02-servicio-ecs.png)
-- [Healthy tasks](assets/aws-test/03-tareas-saludables.png)
-- [Load balancer](assets/aws-test/04-balanceador.png)
-- [ECR registry. It also shows the DevSecOps demonstration](assets/aws-test/05-registro-ecr.png)
-- [Resource cleanup and final checks](assets/aws-test/06-eliminado-y-comprobado.png)
-
-</details>
 
 ## Try it
 

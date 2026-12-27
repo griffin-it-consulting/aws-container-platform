@@ -8,9 +8,52 @@
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml)
 
-[Evidencia](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[Evidencia (6)](#probada-en-aws) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
+
+## Probada en AWS
+
+**Las dos tareas de Fargate respondieron al balanceador.** El servicio devolvió `200` en `/`, `/health` y `/ready`, y `404` en una ruta inexistente. La prueba usó HTTP con acceso restringido a dos direcciones. No midió el rendimiento bajo carga.
+
+26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`856134d`](https://github.com/griffin-it-consulting/aws-container-platform/commit/856134da1a27ba1ee9b2e3c9f66c930c5279ec33)
+
+![CloudShell muestra dos destinos saludables y las respuestas de cuatro rutas HTTP tras el despliegue.](assets/aws-test/01-despliegue-y-pruebas.png)
+
+<table>
+<tr>
+<td valign="top"><a href="assets/aws-test/03-tareas-saludables.png"><img alt="Tareas saludables" width="400" src="assets/aws-test/03-tareas-saludables.png"></a><br><sub>Tareas saludables</sub></td>
+<td valign="top"><a href="assets/aws-test/04-balanceador.png"><img alt="Balanceador" width="400" src="assets/aws-test/04-balanceador.png"></a><br><sub>Balanceador</sub></td>
+</tr>
+</table>
+
+[Galería web (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform) · [Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+
+**GitHub Actions** · [Construcción, arranque y apagado del contenedor de referencia](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51960439846) · [61fc817](https://github.com/griffin-it-consulting/aws-container-platform/commit/61fc817f08a8154fe86893f77ce840157eec055c)
+
+Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
+
+<details>
+<summary><b>Ver resultados y alcance de la prueba</b></summary>
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Servicio | Dos contenedores Fargate en ejecución, ambos sanos detrás del balanceador |
+| Imagen | Construida, guardada en ECR e iniciada por su digest exacto |
+| Respuestas | `/`, `/health` y `/ready` devolvieron 200. Una ruta inexistente devolvió 404 |
+| Eliminación | 50 recursos creados y 50 eliminados |
+
+Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
+
+La primera línea conserva el fragmento de un error de política anterior. Las comprobaciones HTTP corresponden al servicio ya desplegado.
+
+**Más capturas**
+
+- [Servicio de ECS con dos tareas](assets/aws-test/02-servicio-ecs.png)
+- [Registro ECR. También aparece la demostración DevSecOps](assets/aws-test/05-registro-ecr.png)
+- [Retiro de recursos y comprobaciones finales](assets/aws-test/06-eliminado-y-comprobado.png)
+
+</details>
 
 ## El problema
 
@@ -35,42 +78,6 @@ Es un ejemplo completo, con una aplicación de muestra, de cómo dejar esas deci
 | ¿Cómo se controlan los cambios? | Imágenes fijadas a una versión exacta y despliegues que exigen aprobar un plan concreto |
 | ¿Cuánto costará? | Una [estimación de costos](COST-ESTIMATION.md) con sus supuestos y lo que deja fuera |
 | ¿Qué sigue pendiente? | [Seis hallazgos de seguridad](VALIDATION.md#remaining-checkov-findings), a la vista y sin ocultar |
-
-## Probada en AWS
-
-**Las dos tareas de Fargate respondieron al balanceador.** El servicio devolvió `200` en `/`, `/health` y `/ready`, y `404` en una ruta inexistente. La prueba usó HTTP con acceso restringido a dos direcciones. No midió el rendimiento bajo carga.
-
-26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`856134d`](https://github.com/griffin-it-consulting/aws-container-platform/commit/856134da1a27ba1ee9b2e3c9f66c930c5279ec33)
-
-![CloudShell muestra dos destinos saludables y las respuestas de cuatro rutas HTTP tras el despliegue.](assets/aws-test/01-despliegue-y-pruebas.png)
-
-[Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Construcción, arranque y apagado del contenedor de referencia](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51960439846) · [61fc817](https://github.com/griffin-it-consulting/aws-container-platform/commit/61fc817f08a8154fe86893f77ce840157eec055c)
-
-Estas comprobaciones no despliegan recursos. La captura de CloudShell corresponde a una prueba independiente.
-
-<details>
-<summary><b>Resultados y capturas adicionales (5)</b></summary>
-
-| Qué se probó | Resultado |
-| --- | --- |
-| Servicio | Dos contenedores Fargate en ejecución, ambos sanos detrás del balanceador |
-| Imagen | Construida, guardada en ECR e iniciada por su digest exacto |
-| Respuestas | `/`, `/health` y `/ready` devolvieron 200. Una ruta inexistente devolvió 404 |
-| Eliminación | 50 recursos creados y 50 eliminados |
-
-Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
-
-La primera línea conserva el fragmento de un error de política anterior. Las comprobaciones HTTP corresponden al servicio ya desplegado.
-
-- [Servicio de ECS con dos tareas](assets/aws-test/02-servicio-ecs.png)
-- [Tareas saludables](assets/aws-test/03-tareas-saludables.png)
-- [Balanceador](assets/aws-test/04-balanceador.png)
-- [Registro ECR. También aparece la demostración DevSecOps](assets/aws-test/05-registro-ecr.png)
-- [Retiro de recursos y comprobaciones finales](assets/aws-test/06-eliminado-y-comprobado.png)
-
-</details>
 
 ## Pruébala
 
