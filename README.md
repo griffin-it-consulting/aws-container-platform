@@ -4,7 +4,7 @@
 
 # AWS Container Platform
 
-**Know what your containers will reserve on AWS, and who owns what, before you approve a deployment.**
+**Check that an ECS Fargate API serves traffic and responds correctly to health checks.**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-container-platform/actions/workflows/ci.yml)
 
@@ -14,11 +14,24 @@
 
 ## Tested in AWS
 
-**Both Fargate targets passed the load balancer health check.** The service returned `200` for `/`, `/health` and `/ready`, and `404` for an unknown route. The test used HTTP from two allowed addresses. It did not measure performance under load.
-
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`856134d`](https://github.com/griffin-it-consulting/aws-container-platform/commit/856134da1a27ba1ee9b2e3c9f66c930c5279ec33)
 
+| Check | Evidence | Source |
+| --- | --- | --- |
+| Test | Two healthy Fargate tasks. Health endpoints returned 200. | [Screenshot](assets/aws-test/01-despliegue-y-pruebas.png) |
+| Result | A missing route returned 404. The image was pinned by ECR digest. | [Record](VALIDATION.md#aws-test--2026-12-26) |
+| Cleanup | 50 resources created and 50 removed with Terraform. | [Screenshot](assets/aws-test/06-eliminado-y-comprobado.png) |
+| Security | Checkov, Gitleaks and Trivy. The reference report documents 6 failed Checkov checks. | [Scan](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/52077167005) · [Findings](VALIDATION.md#remaining-checkov-findings) |
+| Limit | The test used restricted HTTP. Latency and recovery under load remain unmeasured. | [Scope](#scope) |
+
+[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
 [![CloudShell shows two healthy targets and four HTTP responses after deployment.](assets/aws-test/01-despliegue-y-pruebas.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform)
+
+<details>
+<summary><b>Full results and original screenshots</b></summary>
+
+**Both Fargate targets passed the load balancer health check.** The service returned `200` for `/`, `/health` and `/ready`, and `404` for an unknown route. The test used HTTP from two allowed addresses. It did not measure performance under load.
 
 <table>
 <tr>
@@ -26,15 +39,6 @@
 <td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform/3"><img alt="Load balancer" width="400" src="assets/aws-test/04-balanceador.png"></a><br><sub>Load balancer · <a href="assets/aws-test/04-balanceador.png">Original</a></sub></td>
 </tr>
 </table>
-
-[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform) · [Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
-
-**GitHub Actions** · [Reference container build, health and shutdown](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51960439846) · [61fc817](https://github.com/griffin-it-consulting/aws-container-platform/commit/61fc817f08a8154fe86893f77ce840157eec055c)
-
-These checks deploy no resources. The CloudShell screenshot records a separate test.
-
-<details>
-<summary><b>View results and test scope</b></summary>
 
 | What was tested | Result |
 | --- | --- |
@@ -55,66 +59,18 @@ The first line retains part of an earlier policy error. The HTTP checks below it
 
 </details>
 
-## The problem
+### GitHub Actions verification
 
-Your application already runs in a container and you want to run it on AWS. Before approving that, someone has to answer:
+[Automated checks](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/52077167005) · [Security](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/52077167005) · [d3abfd7](https://github.com/griffin-it-consulting/aws-container-platform/commit/d3abfd7a6090dc7040acd0bd846f0f0df33a06c9)
 
-- How much CPU and memory will it reserve on a normal day, and at its limit?
-- What will be reachable from the Internet, and what stays private?
-- Who can change it, and how do you return to the previous version?
-- Which resources will appear on the AWS bill?
+<details>
+<summary><b>Reference run and methodology</b></summary>
 
-When the answers live only in someone's head or in the AWS console, they are hard to review.
+**GitHub Actions** · [Reference container build, health and shutdown](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51960439846) · [61fc817](https://github.com/griffin-it-consulting/aws-container-platform/commit/61fc817f08a8154fe86893f77ce840157eec055c)
 
-## What this demonstration delivers
+These checks deploy no resources. The CloudShell screenshot records a separate test.
 
-It is a worked example, using a sample application, of how those decisions can be written down, checked and discussed before anything is created in AWS.
-
-| Question | What you can look at |
-| --- | --- |
-| How much capacity? | A report of the minimum, desired and maximum tasks, CPU and memory for each service |
-| What is exposed? | Terraform code that keeps containers in private subnets, with an optional load balancer in front |
-| Who changes what? | Four separate Terraform stacks: state storage, shared infrastructure, data and running services |
-| How are changes controlled? | Images pinned to an exact version, and deployments that require approval of one specific plan |
-| What will it cost? | A [cost estimate](COST-ESTIMATION.md) with its assumptions and what it leaves out |
-| What is still open? | [Six security findings](VALIDATION.md#remaining-checkov-findings), listed rather than hidden |
-
-## Try it
-
-Everything here runs on your computer. You need Git and Python 3.10–3.14. No AWS account is needed and nothing is created in AWS.
-
-**Windows (PowerShell)**
-
-```powershell
-git clone https://github.com/griffin-it-consulting/aws-container-platform.git
-cd aws-container-platform
-.\scripts\install.ps1
-.\.venv\Scripts\python.exe -m container_platform capacity --config examples/multi-service/platform.yaml
-.\.venv\Scripts\python.exe -m container_platform validate
-```
-
-If PowerShell blocks the installer, run `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`. It applies only to that command.
-
-**Linux (Bash)**
-
-```bash
-git clone https://github.com/griffin-it-consulting/aws-container-platform.git
-cd aws-container-platform
-bash scripts/install.sh
-.venv/bin/python -m container_platform capacity --config examples/multi-service/platform.yaml
-.venv/bin/python -m container_platform validate
-```
-
-The `capacity` command reads an example with three fictitious services. Its totals are:
-
-| | Tasks | CPU units | Memory |
-| --- | ---: | ---: | ---: |
-| Normal operation | 5 | 1,280 | 2,560 MiB |
-| At the configured limit | 9 | 2,304 | 4,608 MiB |
-
-1,024 CPU units equal one vCPU. These figures are what the configuration reserves. They do not include the extra tasks that run briefly during an update, real usage, or prices.
-
-The `validate` command checks the configuration and runs the Python tests. To change the example, or to use your own container, see the [full quick start](QUICKSTART.md) and the [configuration guide](docs/CONFIGURATION.md#bring-your-own-container).
+</details>
 
 ## Architecture
 
@@ -154,7 +110,81 @@ The containers run on Amazon ECS Fargate, in private subnets and without public 
 
 </details>
 
+<details>
+<summary><b>Problem, decisions and deliverables</b></summary>
+
+## The problem
+
+Your application already runs in a container and you want to run it on AWS. Before approving that, someone has to answer:
+
+- How much CPU and memory will it reserve on a normal day, and at its limit?
+- What will be reachable from the Internet, and what stays private?
+- Who can change it, and how do you return to the previous version?
+- Which resources will appear on the AWS bill?
+
+When the answers live only in someone's head or in the AWS console, they are hard to review.
+
+## What this demonstration delivers
+
+It is a worked example, using a sample application, of how those decisions can be written down, checked and discussed before anything is created in AWS.
+
+| Question | What you can look at |
+| --- | --- |
+| How much capacity? | A report of the minimum, desired and maximum tasks, CPU and memory for each service |
+| What is exposed? | Terraform code that keeps containers in private subnets, with an optional load balancer in front |
+| Who changes what? | Four separate Terraform stacks: state storage, shared infrastructure, data and running services |
+| How are changes controlled? | Images pinned to an exact version, and deployments that require approval of one specific plan |
+| What will it cost? | A [cost estimate](COST-ESTIMATION.md) with its assumptions and what it leaves out |
+| What is still open? | [Six security findings](VALIDATION.md#remaining-checkov-findings), listed rather than hidden |
+
+</details>
+
+## Try it
+
+<details>
+<summary><b>Run the local test step by step</b></summary>
+
+Everything here runs on your computer. You need Git and Python 3.10–3.14. No AWS account is needed and nothing is created in AWS.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/griffin-it-consulting/aws-container-platform.git
+cd aws-container-platform
+.\scripts\install.ps1
+.\.venv\Scripts\python.exe -m container_platform capacity --config examples/multi-service/platform.yaml
+.\.venv\Scripts\python.exe -m container_platform validate
+```
+
+If PowerShell blocks the installer, run `powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1`. It applies only to that command.
+
+**Linux (Bash)**
+
+```bash
+git clone https://github.com/griffin-it-consulting/aws-container-platform.git
+cd aws-container-platform
+bash scripts/install.sh
+.venv/bin/python -m container_platform capacity --config examples/multi-service/platform.yaml
+.venv/bin/python -m container_platform validate
+```
+
+The `capacity` command reads an example with three fictitious services. Its totals are:
+
+| | Tasks | CPU units | Memory |
+| --- | ---: | ---: | ---: |
+| Normal operation | 5 | 1,280 | 2,560 MiB |
+| At the configured limit | 9 | 2,304 | 4,608 MiB |
+
+1,024 CPU units equal one vCPU. These figures are what the configuration reserves. They do not include the extra tasks that run briefly during an update, real usage, or prices.
+
+The `validate` command checks the configuration and runs the Python tests. To change the example, or to use your own container, see the [full quick start](QUICKSTART.md) and the [configuration guide](docs/CONFIGURATION.md#bring-your-own-container).
+
+</details>
+
 ## Scope
+
+<details>
+<summary><b>Coverage, previous checks and limitations</b></summary>
 
 **This is a demonstration with fictitious data.** The application, service names and configurations are examples. They do not come from a client, and this repository reports no client results.
 
@@ -187,6 +217,8 @@ The same checks run on every change.
 
 [Full validation record](VALIDATION.md)
 
+</details>
+
 ## Contact
 
 **Next step: a review of your container deployment.** It can start with a single service. The result can be the capacity calculation, a list of risks and the proposed changes. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say which image you run, how its health is checked, the traffic you expect, whether it stores data, and which network you already have.
@@ -199,7 +231,7 @@ Scope, price and support are agreed separately. This repository includes no mana
 
 ## Author
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
