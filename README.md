@@ -18,16 +18,16 @@
 
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`856134d`](https://github.com/griffin-it-consulting/aws-container-platform/commit/856134da1a27ba1ee9b2e3c9f66c930c5279ec33)
 
-![CloudShell shows two healthy targets and four HTTP responses after deployment.](assets/aws-test/01-despliegue-y-pruebas.png)
+[![CloudShell shows two healthy targets and four HTTP responses after deployment.](assets/aws-test/01-despliegue-y-pruebas.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform)
 
 <table>
 <tr>
-<td valign="top"><a href="assets/aws-test/03-tareas-saludables.png"><img alt="Healthy tasks" width="400" src="assets/aws-test/03-tareas-saludables.png"></a><br><sub>Healthy tasks</sub></td>
-<td valign="top"><a href="assets/aws-test/04-balanceador.png"><img alt="Load balancer" width="400" src="assets/aws-test/04-balanceador.png"></a><br><sub>Load balancer</sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform/2"><img alt="Healthy tasks" width="400" src="assets/aws-test/03-tareas-saludables.png"></a><br><sub>Healthy tasks · <a href="assets/aws-test/03-tareas-saludables.png">Original</a></sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform/3"><img alt="Load balancer" width="400" src="assets/aws-test/04-balanceador.png"></a><br><sub>Load balancer · <a href="assets/aws-test/04-balanceador.png">Original</a></sub></td>
 </tr>
 </table>
 
-[Web gallery (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform) · [Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform) · [Full-size screenshot](assets/aws-test/01-despliegue-y-pruebas.png) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
 
 **GitHub Actions** · [Reference container build, health and shutdown](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51960439846) · [61fc817](https://github.com/griffin-it-consulting/aws-container-platform/commit/61fc817f08a8154fe86893f77ce840157eec055c)
 

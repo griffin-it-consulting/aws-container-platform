@@ -18,16 +18,16 @@
 
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`856134d`](https://github.com/griffin-it-consulting/aws-container-platform/commit/856134da1a27ba1ee9b2e3c9f66c930c5279ec33)
 
-![CloudShell muestra dos destinos saludables y las respuestas de cuatro rutas HTTP tras el despliegue.](assets/aws-test/01-despliegue-y-pruebas.png)
+[![CloudShell muestra dos destinos saludables y las respuestas de cuatro rutas HTTP tras el despliegue.](assets/aws-test/01-despliegue-y-pruebas.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform)
 
 <table>
 <tr>
-<td valign="top"><a href="assets/aws-test/03-tareas-saludables.png"><img alt="Tareas saludables" width="400" src="assets/aws-test/03-tareas-saludables.png"></a><br><sub>Tareas saludables</sub></td>
-<td valign="top"><a href="assets/aws-test/04-balanceador.png"><img alt="Balanceador" width="400" src="assets/aws-test/04-balanceador.png"></a><br><sub>Balanceador</sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform/2"><img alt="Tareas saludables" width="400" src="assets/aws-test/03-tareas-saludables.png"></a><br><sub>Tareas saludables · <a href="assets/aws-test/03-tareas-saludables.png">Original</a></sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform/3"><img alt="Balanceador" width="400" src="assets/aws-test/04-balanceador.png"></a><br><sub>Balanceador · <a href="assets/aws-test/04-balanceador.png">Original</a></sub></td>
 </tr>
 </table>
 
-[Galería web (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform) · [Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform) · [Ampliar captura](assets/aws-test/01-despliegue-y-pruebas.png) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
 
 **GitHub Actions** · [Construcción, arranque y apagado del contenedor de referencia](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/51960439846) · [61fc817](https://github.com/griffin-it-consulting/aws-container-platform/commit/61fc817f08a8154fe86893f77ce840157eec055c)
 
