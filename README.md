@@ -14,33 +14,58 @@
 
 ## Tested in AWS
 
-**Two Fargate tasks** passed their health checks. Both `/health` and `/ready` returned **HTTP 200**. [Screenshot](assets/aws-test/01-despliegue-y-pruebas.png)
+**Two Fargate tasks** passed their health checks. Both `/health` and `/ready` returned **HTTP 200**.
 
 26 Dec 2026 · AWS CloudShell · `us-east-1` · Base revision [`856134d`](https://github.com/griffin-it-consulting/aws-container-platform/commit/856134da1a27ba1ee9b2e3c9f66c930c5279ec33)
 
-| Check | Observed result and evidence |
-| --- | --- |
-| **Routing** | A missing route returned 404. The image was pinned by ECR digest. [Record](VALIDATION.md#aws-test--2026-12-26) |
-| **Cleanup** | 50 resources created and 50 removed with Terraform. [Screenshot](assets/aws-test/06-eliminado-y-comprobado.png) |
-| **Security** | Checkov, Gitleaks and Trivy. The reference report documents 6 failed Checkov checks. [Scan](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/52077167005) · [Findings](VALIDATION.md#remaining-checkov-findings) |
+<p><a href="assets/aws-test/01-despliegue-y-pruebas.png">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/evidence-mobile-en.svg">
+    <img src="assets/evidence-en.svg" width="100%" alt="Test summary · AWS FARGATE · 2 / 2 healthy targets. /health HTTP 200. /ready HTTP 200. /nada HTTP 404.">
+  </picture>
+</a></p>
+
+[Original screenshot · 1305 × 755](https://raw.githubusercontent.com/griffin-it-consulting/aws-container-platform/main/assets/aws-test/01-despliegue-y-pruebas.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>View all 6 original screenshots</b></summary>
+
+**01 · Service health and HTTP responses**
+
+[![CloudShell shows two healthy targets and four HTTP responses after deployment.](assets/aws-test/01-despliegue-y-pruebas.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-container-platform/main/assets/aws-test/01-despliegue-y-pruebas.png)
+
+[PNG · 1305 × 755](assets/aws-test/01-despliegue-y-pruebas.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform)
+
+**02 · Fargate task health**
+
+[![Fargate task health](assets/aws-test/03-tareas-saludables.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-container-platform/main/assets/aws-test/03-tareas-saludables.png)
+
+[PNG · 1305 × 755](assets/aws-test/03-tareas-saludables.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform/2)
+
+**03 · Load balancer**
+
+[![Load balancer](assets/aws-test/04-balanceador.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-container-platform/main/assets/aws-test/04-balanceador.png)
+
+[PNG · 1305 × 755](assets/aws-test/04-balanceador.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform/3)
+
+**More screenshots**
+
+- [ECS service with two tasks](assets/aws-test/02-servicio-ecs.png) · 1305 × 755
+- [ECR registry. It also shows the DevSecOps demonstration](assets/aws-test/05-registro-ecr.png) · 1305 × 755
+- [Resource cleanup and final checks](assets/aws-test/06-eliminado-y-comprobado.png) · 1305 × 755
+
+</details>
+
+- **Routing** · A missing route returned 404. The image was pinned by ECR digest. [Record](VALIDATION.md#aws-test--2026-12-26)
+- **Cleanup** · 50 resources created and 50 removed with Terraform. [Screenshot](assets/aws-test/06-eliminado-y-comprobado.png)
+- **Security** · Checkov, Gitleaks and Trivy. The reference report documents 6 failed Checkov checks. [Scan](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/52077167005) · [Findings](VALIDATION.md#remaining-checkov-findings)
 
 > **Test boundary.** The test used restricted HTTP. Latency and recovery under load remain unmeasured. [Scope](#scope)
 
-[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform) · [Validation record](VALIDATION.md#aws-test--2026-12-26)
-
-[![CloudShell shows two healthy targets and four HTTP responses after deployment.](assets/aws-test/01-despliegue-y-pruebas.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform)
-
 <details>
-<summary><b>Full results and original screenshots</b></summary>
+<summary><b>Results and test conditions</b></summary>
 
 **Both Fargate targets passed the load balancer health check.** The service returned `200` for `/`, `/health` and `/ready`, and `404` for an unknown route. The test used HTTP from two allowed addresses. It did not measure performance under load.
-
-<table>
-<tr>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform/2"><img alt="Healthy tasks" width="400" src="assets/aws-test/03-tareas-saludables.png"></a><br><sub>Healthy tasks · <a href="assets/aws-test/03-tareas-saludables.png">Original</a></sub></td>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-container-platform/3"><img alt="Load balancer" width="400" src="assets/aws-test/04-balanceador.png"></a><br><sub>Load balancer · <a href="assets/aws-test/04-balanceador.png">Original</a></sub></td>
-</tr>
-</table>
 
 | What was tested | Result |
 | --- | --- |
@@ -52,12 +77,6 @@
 The test used demo data in the author’s AWS account. The environment was taken down the same day. The validation record lists test-specific settings and cleanup details.
 
 The first line retains part of an earlier policy error. The HTTP checks below it refer to the deployed service.
-
-**Additional screenshots**
-
-- [ECS service with two tasks](assets/aws-test/02-servicio-ecs.png)
-- [ECR registry. It also shows the DevSecOps demonstration](assets/aws-test/05-registro-ecr.png)
-- [Resource cleanup and final checks](assets/aws-test/06-eliminado-y-comprobado.png)
 
 </details>
 

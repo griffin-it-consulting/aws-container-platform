@@ -14,33 +14,58 @@
 
 ## Probada en AWS
 
-**Dos tareas de Fargate** pasaron los controles de estado. Las rutas `/health` y `/ready` devolvieron **HTTP 200**. [Captura](assets/aws-test/01-despliegue-y-pruebas.png)
+**Dos tareas de Fargate** pasaron los controles de estado. Las rutas `/health` y `/ready` devolvieron **HTTP 200**.
 
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`856134d`](https://github.com/griffin-it-consulting/aws-container-platform/commit/856134da1a27ba1ee9b2e3c9f66c930c5279ec33)
 
-| Control | Resultado y evidencia |
-| --- | --- |
-| **Rutas** | La ruta inexistente devolvió 404. La imagen se fijó por su digest en ECR. [Registro](VALIDATION.md#aws-test--2026-12-26) |
-| **Retiro** | 50 recursos creados y 50 eliminados con Terraform. [Captura](assets/aws-test/06-eliminado-y-comprobado.png) |
-| **Seguridad** | Checkov, Gitleaks y Trivy. El informe de referencia documenta 6 comprobaciones fallidas en Checkov. [Análisis](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/52077167005) · [Hallazgos](VALIDATION.md#remaining-checkov-findings) |
+<p><a href="assets/aws-test/01-despliegue-y-pruebas.png">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/evidence-mobile-es.svg">
+    <img src="assets/evidence-es.svg" width="100%" alt="Resumen de la prueba · AWS FARGATE · 2 / 2 destinos saludables. /health HTTP 200. /ready HTTP 200. /nada HTTP 404.">
+  </picture>
+</a></p>
+
+[Captura original · 1305 × 755](https://raw.githubusercontent.com/griffin-it-consulting/aws-container-platform/main/assets/aws-test/01-despliegue-y-pruebas.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
+
+<details>
+<summary><b>Ver las 6 capturas originales</b></summary>
+
+**01 · Estado del servicio y respuestas HTTP**
+
+[![CloudShell muestra dos destinos saludables y las respuestas de cuatro rutas HTTP tras el despliegue.](assets/aws-test/01-despliegue-y-pruebas.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-container-platform/main/assets/aws-test/01-despliegue-y-pruebas.png)
+
+[PNG · 1305 × 755](assets/aws-test/01-despliegue-y-pruebas.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform)
+
+**02 · Estado de las tareas de Fargate**
+
+[![Estado de las tareas de Fargate](assets/aws-test/03-tareas-saludables.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-container-platform/main/assets/aws-test/03-tareas-saludables.png)
+
+[PNG · 1305 × 755](assets/aws-test/03-tareas-saludables.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform/2)
+
+**03 · Balanceador de carga**
+
+[![Balanceador de carga](assets/aws-test/04-balanceador.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-container-platform/main/assets/aws-test/04-balanceador.png)
+
+[PNG · 1305 × 755](assets/aws-test/04-balanceador.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform/3)
+
+**Otras capturas**
+
+- [Servicio de ECS con dos tareas](assets/aws-test/02-servicio-ecs.png) · 1305 × 755
+- [Registro ECR. También aparece la demostración DevSecOps](assets/aws-test/05-registro-ecr.png) · 1305 × 755
+- [Retiro de recursos y comprobaciones finales](assets/aws-test/06-eliminado-y-comprobado.png) · 1305 × 755
+
+</details>
+
+- **Rutas** · La ruta inexistente devolvió 404. La imagen se fijó por su digest en ECR. [Registro](VALIDATION.md#aws-test--2026-12-26)
+- **Limpieza** · 50 recursos creados y 50 eliminados con Terraform. [Captura](assets/aws-test/06-eliminado-y-comprobado.png)
+- **Seguridad** · Checkov, Gitleaks y Trivy. El informe de referencia documenta 6 comprobaciones fallidas en Checkov. [Análisis](https://github.com/griffin-it-consulting/aws-container-platform/actions/runs/52077167005) · [Hallazgos](VALIDATION.md#remaining-checkov-findings)
 
 > **Límite de la prueba.** La prueba usó HTTP restringido. Falta medir latencia y recuperación bajo carga. [Alcance](#alcance)
 
-[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform) · [Registro de validación](VALIDATION.md#aws-test--2026-12-26)
-
-[![CloudShell muestra dos destinos saludables y las respuestas de cuatro rutas HTTP tras el despliegue.](assets/aws-test/01-despliegue-y-pruebas.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform)
-
 <details>
-<summary><b>Resultados completos y capturas originales</b></summary>
+<summary><b>Resultados y condiciones de la prueba</b></summary>
 
 **Las dos tareas de Fargate respondieron al balanceador.** El servicio devolvió `200` en `/`, `/health` y `/ready`, y `404` en una ruta inexistente. La prueba usó HTTP con acceso restringido a dos direcciones. No midió el rendimiento bajo carga.
-
-<table>
-<tr>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform/2"><img alt="Tareas saludables" width="400" src="assets/aws-test/03-tareas-saludables.png"></a><br><sub>Tareas saludables · <a href="assets/aws-test/03-tareas-saludables.png">Original</a></sub></td>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform/3"><img alt="Balanceador" width="400" src="assets/aws-test/04-balanceador.png"></a><br><sub>Balanceador · <a href="assets/aws-test/04-balanceador.png">Original</a></sub></td>
-</tr>
-</table>
 
 | Qué se probó | Resultado |
 | --- | --- |
@@ -52,12 +77,6 @@
 Prueba temporal en la cuenta del autor con datos de demostración. El entorno se retiró el mismo día. El registro de validación detalla los ajustes de la copia de prueba y los recursos eliminados.
 
 La primera línea conserva el fragmento de un error de política anterior. Las comprobaciones HTTP corresponden al servicio ya desplegado.
-
-**Más capturas**
-
-- [Servicio de ECS con dos tareas](assets/aws-test/02-servicio-ecs.png)
-- [Registro ECR. También aparece la demostración DevSecOps](assets/aws-test/05-registro-ecr.png)
-- [Retiro de recursos y comprobaciones finales](assets/aws-test/06-eliminado-y-comprobado.png)
 
 </details>
 

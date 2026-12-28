@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="648" height="412" viewBox="0 0 648 412" role="img" aria-labelledby="summary" lang="es">
+<title id="summary">Resumen de la prueba · AWS FARGATE · 2 / 2 destinos saludables. /health HTTP 200. /ready HTTP 200. /nada HTTP 404.</title>
+<rect width="648" height="412" rx="14" fill="#12182B"/>
+<path d="M32 44H58" stroke="#F6C669" stroke-width="5" stroke-linecap="round"/>
+<text x="76" y="52" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing="1.4" text-anchor="start" fill="#F6C669">AWS FARGATE</text>
+<text x="31" y="135" font-family="Arial, Helvetica, sans-serif" font-size="73" font-weight="700" letter-spacing="-1.2" text-anchor="start" fill="#F8F8F5">2 / 2</text>
+<text x="616" y="130" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" letter-spacing="0" text-anchor="end" fill="#D4DCEB">destinos saludables</text>
+<path d="M32 166H616" stroke="#42485B" stroke-width="1.6"/>
+<text x="32" y="215" font-family="Consolas, Menlo, monospace" font-size="28" font-weight="400" letter-spacing="0" text-anchor="start" fill="#D4DCEB">/health</text>
+<text x="616" y="215" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="0" text-anchor="end" fill="#F8F8F5">HTTP 200</text>
+<path d="M32 242H616" stroke="#42485B" stroke-width="1.6"/>
+<text x="32" y="291" font-family="Consolas, Menlo, monospace" font-size="28" font-weight="400" letter-spacing="0" text-anchor="start" fill="#D4DCEB">/ready</text>
+<text x="616" y="291" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="0" text-anchor="end" fill="#F8F8F5">HTTP 200</text>
+<path d="M32 318H616" stroke="#42485B" stroke-width="1.6"/>
+<text x="32" y="367" font-family="Consolas, Menlo, monospace" font-size="28" font-weight="400" letter-spacing="0" text-anchor="start" fill="#D4DCEB">/nada</text>
+<text x="616" y="367" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="0" text-anchor="end" fill="#F8F8F5">HTTP 404</text>
+</svg>
