@@ -24,7 +24,9 @@ El diagrama muestra el diseño en dos zonas. La prueba confirmó dos destinos sa
 
 ## Probada en AWS
 
-[![CloudShell muestra dos destinos sanos y cuatro respuestas HTTP después del despliegue](assets/aws-test/01-despliegue-y-pruebas.png)](assets/aws-test/01-despliegue-y-pruebas.png)
+[![CloudShell muestra dos destinos sanos y cuatro respuestas HTTP después del despliegue](assets/aws-test/01-despliegue-y-pruebas.png)](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+
+[Ampliación 4K](assets/aws-test-4k/01-despliegue-y-pruebas.png) · [Todas las capturas (6)](docs/DETALLES.es.md#aws-4k)
 
 `/`, `/health` y `/ready` devolvieron 200. Una ruta desconocida devolvió 404. [Registro completo](VALIDATION.md#aws-test--2026-12-26) · [Más capturas](docs/DETALLES.es.md#probada-en-aws)
 

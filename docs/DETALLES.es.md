@@ -10,7 +10,7 @@
 
 26 dic 2026 · AWS CloudShell · `us-east-1` · Código base [`856134d`](https://github.com/griffin-it-consulting/aws-container-platform/commit/856134da1a27ba1ee9b2e3c9f66c930c5279ec33)
 
-<p><a href="../assets/aws-test/01-despliegue-y-pruebas.png">
+<p><a href="../assets/aws-test-4k/01-despliegue-y-pruebas.png">
   <picture>
     <source media="(max-width: 700px)" srcset="../assets/evidence-mobile-es.svg">
     <img src="../assets/evidence-es.svg" width="100%" alt="Resumen de la prueba · AWS FARGATE · 2 / 2 destinos saludables. /health HTTP 200. /ready HTTP 200. /nada HTTP 404.">
@@ -19,24 +19,39 @@
 
 [Captura original · 1305 × 755](https://raw.githubusercontent.com/griffin-it-consulting/aws-container-platform/main/assets/aws-test/01-despliegue-y-pruebas.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform) · [Registro de validación](../VALIDATION.md#aws-test--2026-12-26)
 
+<a id="aws-4k"></a>
+
+### Capturas de AWS en 4K
+
+Las ampliaciones tienen 3840 píxeles de ancho y conservan la proporción y el encuadre mediante interpolación Lanczos, sin IA generativa. Para verificar el contenido, consulta el PNG original.
+
+| Captura | PNG original | Ampliación 4K |
+| --- | --- | --- |
+| Estado del servicio y respuestas HTTP | [1305 × 755](../assets/aws-test/01-despliegue-y-pruebas.png) | [3840 × 2222](../assets/aws-test-4k/01-despliegue-y-pruebas.png) |
+| Servicio de ECS con dos tareas | [1305 × 755](../assets/aws-test/02-servicio-ecs.png) | [3840 × 2222](../assets/aws-test-4k/02-servicio-ecs.png) |
+| Estado de las tareas de Fargate | [1305 × 755](../assets/aws-test/03-tareas-saludables.png) | [3840 × 2222](../assets/aws-test-4k/03-tareas-saludables.png) |
+| Balanceador de carga | [1305 × 755](../assets/aws-test/04-balanceador.png) | [3840 × 2222](../assets/aws-test-4k/04-balanceador.png) |
+| Registro ECR. También aparece la demostración DevSecOps | [1305 × 755](../assets/aws-test/05-registro-ecr.png) | [3840 × 2222](../assets/aws-test-4k/05-registro-ecr.png) |
+| Retiro de recursos y comprobaciones finales | [1305 × 755](../assets/aws-test/06-eliminado-y-comprobado.png) | [3840 × 2222](../assets/aws-test-4k/06-eliminado-y-comprobado.png) |
+
 <details>
 <summary><b>Ver las 6 capturas originales</b></summary>
 
 **01 · Estado del servicio y respuestas HTTP**
 
-[![CloudShell muestra dos destinos saludables y las respuestas de cuatro rutas HTTP tras el despliegue.](../assets/aws-test/01-despliegue-y-pruebas.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-container-platform/main/assets/aws-test/01-despliegue-y-pruebas.png)
+[![CloudShell muestra dos destinos saludables y las respuestas de cuatro rutas HTTP tras el despliegue.](../assets/aws-test/01-despliegue-y-pruebas.png)](../assets/aws-test-4k/01-despliegue-y-pruebas.png)
 
 [PNG · 1305 × 755](../assets/aws-test/01-despliegue-y-pruebas.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform)
 
 **02 · Estado de las tareas de Fargate**
 
-[![Estado de las tareas de Fargate](../assets/aws-test/03-tareas-saludables.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-container-platform/main/assets/aws-test/03-tareas-saludables.png)
+[![Estado de las tareas de Fargate](../assets/aws-test/03-tareas-saludables.png)](../assets/aws-test-4k/03-tareas-saludables.png)
 
 [PNG · 1305 × 755](../assets/aws-test/03-tareas-saludables.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform/2)
 
 **03 · Balanceador de carga**
 
-[![Balanceador de carga](../assets/aws-test/04-balanceador.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-container-platform/main/assets/aws-test/04-balanceador.png)
+[![Balanceador de carga](../assets/aws-test/04-balanceador.png)](../assets/aws-test-4k/04-balanceador.png)
 
 [PNG · 1305 × 755](../assets/aws-test/04-balanceador.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-container-platform/3)
 

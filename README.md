@@ -24,7 +24,9 @@ The diagram shows the two-zone design. The test confirmed two healthy targets. T
 
 ## Tested in AWS
 
-[![CloudShell shows two healthy targets and four HTTP responses after deployment](assets/aws-test/01-despliegue-y-pruebas.png)](assets/aws-test/01-despliegue-y-pruebas.png)
+[![CloudShell shows two healthy targets and four HTTP responses after deployment](assets/aws-test/01-despliegue-y-pruebas.png)](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+
+[4K enlargement](assets/aws-test-4k/01-despliegue-y-pruebas.png) · [All screenshots (6)](docs/DETAILS.md#aws-4k)
 
 `/`, `/health` and `/ready` returned 200. An unknown path returned 404. [Full record](VALIDATION.md#aws-test--2026-12-26) · [More screenshots](docs/DETAILS.md#tested-in-aws)
 
