@@ -18,13 +18,13 @@
 flowchart LR
     U["Test client"] -->|HTTP, 2 addresses| B["Load balancer"]
     subgraph P[Private subnets]
-        T1["Fargate task 1"]
-        T2["Fargate task 2"]
+        T1["Fargate 1"]
+        T2["Fargate 2"]
     end
     B --> T1 & T2
     E[("ECR, image by<br/>digest")] --> P
     H["HTTPS with ACM"] -.-> B
-    A["Autoscaling 2<br/>to 6"] -.-> P
+    A["Autoscaling<br/>from 2 to 6"] -.-> P
     D[("RDS and EFS")] -.-> P
     G["GitHub Actions<br/>with OIDC"] -.-> E
     classDef proposed stroke-dasharray: 5 5
