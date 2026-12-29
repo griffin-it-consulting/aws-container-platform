@@ -5,6 +5,6 @@ flowchart LR
     n3["Private Fargate<br/>Service tasks in distinct AZs<br/>ECR immutable image"]
     n4["Data and operations<br/>Optional RDS / EFS<br/>CloudWatch metrics and logs"]
     n0 --> n2
-    n1 -. approved deployment .-> n3
+    n1 -.-> n3
     n2 --> n3
     n3 --> n4

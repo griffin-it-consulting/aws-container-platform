@@ -1,27 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1146" height="500" viewBox="0 0 1146 500" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="488" viewBox="0 0 1280 488" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title desc">
 <title id="title">Local installation</title>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#527386"/></marker></defs>
-<rect width="1146" height="500" fill="#ecf3f7"/>
-<rect width="1146" height="111" fill="#101d2d"/>
-<text x="35" y="38" fill="#aac8dd" font-family="Arial,sans-serif" font-size="15" font-weight="700">AWS CONTAINER PLATFORM</text>
-<text x="34" y="83" fill="#f2f8fc" font-family="Arial,sans-serif" font-size="34" font-weight="700">Local installation</text>
-<path d="M351 214H414" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M730 214H794" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M951 273V319" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M794 378H730" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="35" y="155" width="316" height="118" rx="10" fill="white" stroke="#a7bac8"/>
-<text x="55" y="199" fill="#12283d" font-family="Arial,sans-serif" font-size="19" font-weight="700">Package</text>
-<text x="55" y="227" fill="#3f5c72" font-family="Arial,sans-serif" font-size="13">Verify SHA-256, extract cleanly</text>
-<rect x="414" y="155" width="316" height="118" rx="10" fill="white" stroke="#a7bac8"/>
-<text x="434" y="199" fill="#12283d" font-family="Arial,sans-serif" font-size="19" font-weight="700">Windows / Linux</text>
-<text x="434" y="227" fill="#3f5c72" font-family="Arial,sans-serif" font-size="13">Install hash-locked runtime</text>
-<rect x="794" y="155" width="316" height="118" rx="10" fill="white" stroke="#a7bac8"/>
-<text x="814" y="199" fill="#12283d" font-family="Arial,sans-serif" font-size="19" font-weight="700">Configure</text>
-<text x="814" y="227" fill="#3f5c72" font-family="Arial,sans-serif" font-size="13">Select shared profile and YAML</text>
-<rect x="794" y="319" width="316" height="118" rx="10" fill="white" stroke="#a7bac8"/>
-<text x="814" y="363" fill="#12283d" font-family="Arial,sans-serif" font-size="19" font-weight="700">Preflight and validate</text>
-<text x="814" y="391" fill="#3f5c72" font-family="Arial,sans-serif" font-size="13">Check tools, mocks and policies</text>
-<rect x="414" y="319" width="316" height="118" rx="10" fill="white" stroke="#a7bac8"/>
-<text x="434" y="363" fill="#12283d" font-family="Arial,sans-serif" font-size="19" font-weight="700">Release candidate</text>
-<text x="434" y="391" fill="#3f5c72" font-family="Arial,sans-serif" font-size="13">Generate reproducible ZIP</text>
+<desc id="desc">Package. Windows / Linux. Configure. Preflight and validate. Release candidate</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 L2.5 5Z" fill="#364A5B"/></marker>
+<symbol id="icon-doc" viewBox="0 0 48 48"><g id="doc-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M15,20 L28,20 L28,18 L15,18 L15,20 Z M15,34 L28,34 L28,32 L15,32 L15,34 Z M15,27 L32,27 L32,25 L15,25 L15,27 Z M10,44 L10.007,4 L28,4 L28,13 C28,13.552 28.447,14 29,14 L38,14 L38.025,44 L10,44 Z M30,5.414 L36.586,12 L30,12 L30,5.414 Z M39.707,12.293 L29.707,2.293 C29.52,2.105 29.266,2 29,2 L10,2 C8.822,2 8,2.822 8,4 L8,44 C8,45.14 8.859,46 10,46 L38.025,46 C39.151,46 40,45.14 40,44 L40,13 C40,12.735 39.895,12.48 39.707,12.293 L39.707,12.293 Z" id="doc-1" fill="#232F3D"></path>
+    </g></symbol>
+<symbol id="icon-json" viewBox="0 0 48 48"><g id="json-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M25,22.512 C25,23.064 24.552,23.512 24,23.512 C23.448,23.512 23,23.064 23,22.512 C23,21.96 23.448,21.512 24,21.512 C24.552,21.512 25,21.96 25,22.512 L25,22.512 Z M24.943,27.93 L23.945,30.759 C23.8,31.17 23.414,31.427 23.002,31.427 C22.892,31.427 22.779,31.408 22.669,31.369 C22.148,31.186 21.875,30.615 22.059,30.094 L23.057,27.265 C23.241,26.744 23.811,26.469 24.333,26.655 C24.854,26.838 25.127,27.409 24.943,27.93 L24.943,27.93 Z M32.554,25.832 L32.848,25.832 L32.848,27.372 L32.554,27.372 C32.236,27.372 32.008,27.44 31.868,27.575 C31.728,27.71 31.658,27.932 31.658,28.24 L31.658,30.326 C31.658,31.157 31.434,31.81 30.986,32.286 C30.538,32.762 29.927,33 29.152,33 C28.657,33 28.237,32.921 27.892,32.762 L27.892,31.39 C28.172,31.436 28.452,31.46 28.732,31.46 C29.282,31.46 29.558,31.147 29.558,30.522 L29.558,28.282 C29.558,27.815 29.668,27.451 29.887,27.19 C30.106,26.929 30.463,26.733 30.958,26.602 C30.463,26.471 30.106,26.275 29.887,26.014 C29.668,25.753 29.558,25.388 29.558,24.922 L29.558,22.682 C29.558,22.056 29.282,21.744 28.732,21.744 C28.452,21.744 28.172,21.767 27.892,21.814 L27.892,20.442 C28.237,20.283 28.657,20.204 29.152,20.204 C29.927,20.204 30.538,20.442 30.986,20.918 C31.434,21.394 31.658,22.047 31.658,22.878 L31.658,24.964 C31.658,25.272 31.728,25.493 31.868,25.629 C32.008,25.764 32.236,25.832 32.554,25.832 L32.554,25.832 Z M18.848,20.204 C19.343,20.204 19.763,20.283 20.108,20.442 L20.108,21.814 C19.828,21.767 19.548,21.744 19.269,21.744 C18.717,21.744 18.442,22.056 18.442,22.682 L18.442,24.922 C18.442,25.379 18.332,25.741 18.113,26.007 C17.894,26.273 17.537,26.471 17.042,26.602 C17.537,26.733 17.894,26.931 18.113,27.197 C18.332,27.463 18.442,27.824 18.442,28.282 L18.442,30.522 C18.442,31.147 18.717,31.46 19.269,31.46 C19.548,31.46 19.828,31.436 20.108,31.39 L20.108,32.762 C19.763,32.921 19.343,33 18.848,33 C18.073,33 17.462,32.762 17.014,32.286 C16.566,31.81 16.342,31.157 16.342,30.326 L16.342,28.24 C16.342,27.932 16.272,27.71 16.132,27.575 C15.992,27.44 15.764,27.372 15.446,27.372 L15.152,27.372 L15.152,25.832 L15.446,25.832 C15.764,25.832 15.992,25.764 16.132,25.629 C16.272,25.493 16.342,25.272 16.342,24.964 L16.342,22.878 C16.342,22.047 16.566,21.394 17.014,20.918 C17.462,20.442 18.073,20.204 18.848,20.204 L18.848,20.204 Z M10,44 L10.007,4 L28,4 L28,13 C28,13.552 28.447,14 29,14 L38,14 L38,44 L10,44 Z M30,5.414 L36.586,12 L30,12 L30,5.414 Z M39.707,12.293 L29.707,2.293 C29.52,2.105 29.266,2 29,2 L10,2 C8.822,2 8,2.822 8,4 L8,44 C8,45.14 8.859,46 10,46 L38,46 C39.141,46 40,45.14 40,44 L40,13 C40,12.735 39.895,12.48 39.707,12.293 L39.707,12.293 Z" id="json-1" fill="#232F3D"></path>
+    </g></symbol>
+<symbol id="icon-pack" viewBox="0 0 48 48"><g id="pack-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M4,42 L44,42 L44,16 L4,16 L4,42 Z M16.586,6 L20.294,9.708 C20.481,9.896 20.735,10.001 21.001,10.001 L44,10.001 L44,14 L4,14 L4,6 L16.586,6 Z M46,9.001 C46,8.449 45.553,8.001 45,8.001 L21.415,8.001 L17.707,4.293 C17.52,4.105 17.266,4 17,4 L3,4 C2.447,4 2,4.448 2,5 L2,15 L2,43 C2,43.552 2.447,44 3,44 L45,44 C45.553,44 46,43.552 46,43 L46,15 C46,14.996 45.998,14.993 45.998,14.989 L46,14.989 L46,9.001 Z" id="pack-1" fill="#232F3D"></path>
+    </g></symbol>
+<symbol id="icon-scan" viewBox="0 0 48 48"><g id="scan-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M43.2676,43.268 C42.3246,44.212 40.6756,44.212 39.7326,43.268 L29.9606,33.496 C31.3016,32.491 32.4916,31.302 33.4966,29.96 L43.2676,39.732 C44.2426,40.707 44.2426,42.293 43.2676,43.268 M3.9996,19.5 C3.9996,10.953 10.9536,4 19.4996,4 C28.0466,4 34.9996,10.953 34.9996,19.5 C34.9996,28.047 28.0466,35 19.4996,35 C10.9536,35 3.9996,28.047 3.9996,19.5 M44.6816,38.318 L34.6256,28.261 C36.1256,25.681 36.9996,22.694 36.9996,19.5 C36.9996,9.851 29.1496,2 19.4996,2 C9.8506,2 1.9996,9.851 1.9996,19.5 C1.9996,29.149 9.8506,37 19.4996,37 C22.6936,37 25.6816,36.126 28.2616,34.625 L38.3186,44.682 C39.1676,45.532 40.2976,46 41.4996,46 C42.7026,46 43.8316,45.532 44.6816,44.682 C46.4366,42.928 46.4366,40.072 44.6816,38.318 M19.4996,30.5 C13.4346,30.5 8.4996,25.565 8.4996,19.5 C8.4996,13.435 13.4346,8.5 19.4996,8.5 C25.5656,8.5 30.4996,13.435 30.4996,19.5 C30.4996,25.565 25.5656,30.5 19.4996,30.5 M19.4996,6.5 C12.3316,6.5 6.4996,12.331 6.4996,19.5 C6.4996,26.668 12.3316,32.5 19.4996,32.5 C26.6676,32.5 32.4996,26.668 32.4996,19.5 C32.4996,12.331 26.6676,6.5 19.4996,6.5" id="scan-1" fill="#232F3D"></path>
+    </g></symbol>
+<symbol id="icon-tools" viewBox="0 0 48 48"><g id="tools-0" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <path d="M32.438,34.203 L25.12,26.884 L26.957,25.047 L34.275,32.366 L32.438,34.203 Z M13.922,14.201 L14.273,13.85 L17.117,15.924 L15.996,17.045 L13.922,14.201 Z M27.664,22.926 C27.289,22.551 26.625,22.551 26.25,22.926 L25.331,23.845 L18.677,17.191 L19.357,16.512 C19.564,16.305 19.669,16.018 19.647,15.727 C19.625,15.435 19.475,15.169 19.239,14.997 L14.759,11.73 C14.362,11.441 13.812,11.483 13.463,11.831 L11.903,13.391 C11.554,13.74 11.511,14.29 11.802,14.687 L15.069,19.167 C15.241,19.403 15.507,19.553 15.799,19.575 C15.825,19.577 15.851,19.578 15.876,19.578 C16.141,19.578 16.395,19.474 16.584,19.285 L17.263,18.605 L23.917,25.259 L22.999,26.177 C22.608,26.567 22.608,27.2 22.999,27.591 L31.731,36.324 C31.918,36.512 32.172,36.617 32.438,36.617 C32.704,36.617 32.958,36.512 33.145,36.324 L36.396,33.073 C36.787,32.682 36.787,32.05 36.396,31.659 L27.664,22.926 Z M27.176,17.271 C26.874,15.72 27.359,14.077 28.492,12.944 C29.939,11.494 32.154,11.125 34,12.022 C34.29,12.164 34.495,12.437 34.548,12.756 C34.602,13.075 34.498,13.4 34.269,13.629 L32.786,15.112 L33.115,15.442 L34.596,13.961 C34.825,13.732 35.149,13.629 35.467,13.682 C35.786,13.734 36.059,13.937 36.201,14.227 C37.105,16.069 36.738,18.282 35.286,19.733 C34.133,20.886 32.517,21.364 30.953,21.05 L29.25,22.754 L27.836,21.34 L29.946,19.228 C30.214,18.959 30.613,18.867 30.976,18.989 C32.001,19.34 33.109,19.081 33.872,18.319 C34.315,17.876 34.584,17.311 34.666,16.72 L33.821,17.564 C33.633,17.752 33.379,17.857 33.114,17.857 L33.113,17.857 C32.847,17.857 32.593,17.752 32.406,17.563 L30.665,15.817 C30.275,15.427 30.275,14.794 30.666,14.404 L31.505,13.564 C30.913,13.646 30.348,13.916 29.906,14.358 C29.155,15.109 28.892,16.244 29.236,17.248 C29.359,17.609 29.266,18.01 28.997,18.279 L25.261,22.015 L23.847,20.6 L27.176,17.271 Z M22.828,29.18 L21.124,30.885 C21.425,32.438 20.938,34.082 19.8,35.213 C18.884,36.134 17.658,36.619 16.414,36.619 C15.696,36.619 14.971,36.458 14.296,36.126 C14.007,35.983 13.804,35.71 13.751,35.391 C13.699,35.073 13.802,34.749 14.031,34.521 L15.512,33.04 L15.185,32.713 L13.704,34.194 C13.475,34.423 13.147,34.524 12.834,34.474 C12.515,34.421 12.242,34.218 12.099,33.929 C11.193,32.088 11.561,29.875 13.014,28.423 C14.147,27.285 15.79,26.799 17.341,27.105 L20.674,23.773 L22.088,25.187 L18.348,28.927 C18.078,29.197 17.675,29.29 17.315,29.165 C16.312,28.817 15.179,29.08 14.43,29.835 C13.985,30.279 13.714,30.845 13.633,31.436 L14.478,30.592 C14.869,30.201 15.501,30.201 15.892,30.592 L17.633,32.333 C18.024,32.724 18.024,33.356 17.633,33.747 L16.787,34.594 C17.379,34.514 17.944,34.243 18.386,33.799 C19.143,33.046 19.408,31.913 19.064,30.907 C18.941,30.547 19.034,30.146 19.303,29.877 L21.414,27.766 L22.828,29.18 Z M41.243,34.008 L24.095,43.846 L7.003,33.915 L7.057,14.146 L24.204,4.308 L41.295,14.24 L41.243,34.008 Z M24.209,2 L5.061,12.986 L5,35.063 L24.089,46.154 L43.239,35.168 L43.299,13.092 L24.209,2 Z" id="tools-1" fill="#232F3D"></path>
+    </g></symbol>
+</defs>
+<rect width="1280" height="488" fill="white"/>
+<text x="32" y="49" text-anchor="start" font-size="32" font-weight="700" fill="#232F3E">Local installation</text>
+<text x="1246" y="47" text-anchor="end" font-size="18" font-weight="700" fill="#116B9E">Amazon ECS  /  Reference design</text>
+<rect x="28" y="84" width="1224" height="325" fill="#F2F8FC" stroke="#116B9E" stroke-width="1.6"/>
+<text x="48" y="117" text-anchor="start" font-size="20" font-weight="700" fill="#116B9E">Offline validation</text>
+<use data-service="pack" xlink:href="#icon-pack" x="116" y="171" width="68" height="68"/>
+<text x="150" y="277" text-anchor="middle" font-size="20" font-weight="700" fill="#232F3E">Package</text>
+<text x="150" y="333" text-anchor="middle" font-size="17" font-weight="400" fill="#40586A">Verify SHA-256, extract</text>
+<text x="150" y="356" text-anchor="middle" font-size="17" font-weight="400" fill="#40586A">cleanly</text>
+<use data-service="tools" xlink:href="#icon-tools" x="360" y="171" width="68" height="68"/>
+<text x="394" y="277" text-anchor="middle" font-size="20" font-weight="700" fill="#232F3E">Windows / Linux</text>
+<text x="394" y="333" text-anchor="middle" font-size="17" font-weight="400" fill="#40586A">Install hash-locked</text>
+<text x="394" y="356" text-anchor="middle" font-size="17" font-weight="400" fill="#40586A">runtime</text>
+<use data-service="json" xlink:href="#icon-json" x="604" y="171" width="68" height="68"/>
+<text x="638" y="277" text-anchor="middle" font-size="20" font-weight="700" fill="#232F3E">Configure</text>
+<text x="638" y="333" text-anchor="middle" font-size="17" font-weight="400" fill="#40586A">Select shared profile</text>
+<text x="638" y="356" text-anchor="middle" font-size="17" font-weight="400" fill="#40586A">and YAML</text>
+<use data-service="scan" xlink:href="#icon-scan" x="848" y="171" width="68" height="68"/>
+<text x="882" y="277" text-anchor="middle" font-size="20" font-weight="700" fill="#232F3E">Preflight and</text>
+<text x="882" y="301" text-anchor="middle" font-size="20" font-weight="700" fill="#232F3E">validate</text>
+<text x="882" y="333" text-anchor="middle" font-size="17" font-weight="400" fill="#40586A">Check tools, mocks and</text>
+<text x="882" y="356" text-anchor="middle" font-size="17" font-weight="400" fill="#40586A">policies</text>
+<use data-service="doc" xlink:href="#icon-doc" x="1092" y="171" width="68" height="68"/>
+<text x="1126" y="277" text-anchor="middle" font-size="20" font-weight="700" fill="#232F3E">Release candidate</text>
+<text x="1126" y="333" text-anchor="middle" font-size="17" font-weight="400" fill="#40586A">Generate reproducible</text>
+<text x="1126" y="356" text-anchor="middle" font-size="17" font-weight="400" fill="#40586A">ZIP</text>
+<path d="M198 205 H346" fill="none" stroke="#364A5B" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M442 205 H590" fill="none" stroke="#364A5B" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M686 205 H834" fill="none" stroke="#364A5B" stroke-width="2.3" marker-end="url(#arrow)"/>
+<path d="M930 205 H1078" fill="none" stroke="#364A5B" stroke-width="2.3" marker-end="url(#arrow)"/>
+<text x="36" y="455" text-anchor="start" font-size="19" font-weight="400" fill="#40586A">The install and preflight steps require no account credentials. Cloud operations require separate approval.</text>
 </svg>

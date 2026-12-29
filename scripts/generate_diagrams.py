@@ -1,64 +1,105 @@
-"""Build platform diagrams from the versioned node descriptions."""
-from base64 import b64encode
-from html import escape
+"""Rebuild the SVG and Mermaid catalog using the embedded AWS symbols (offline)."""
+import html
 import json
+import re
+import textwrap
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-DIAGRAMS = ROOT / "architecture" / "diagrams"
+ROOT = Path(__file__).resolve().parents[1]
+FOLDER = ROOT / "architecture" / "diagrams"
 
 
-def layout(title, nodes):
-    slots = [(35,155),(414,155),(794,155),(794,319),(414,319)]
-    parts = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1146" height="500" viewBox="0 0 1146 500" role="img" aria-labelledby="title">
-<title id="title">{escape(title)}</title>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#527386"/></marker></defs>
-<rect width="1146" height="500" fill="#ecf3f7"/>
-<rect width="1146" height="111" fill="#101d2d"/>
-<text x="35" y="38" fill="#aac8dd" font-family="Arial,sans-serif" font-size="15" font-weight="700">AWS CONTAINER PLATFORM</text>
-<text x="34" y="83" fill="#f2f8fc" font-family="Arial,sans-serif" font-size="34" font-weight="700">{escape(title)}</text>''']
-    if title == "High-level AWS architecture":
-        for path in ("M171 155V133H953V155", "M571 273V296H760V345H794", "M950 273V319", "M794 400H730"):
-            parts.append(f'<path d="{path}" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>')
-    else:
-        for index in range(len(nodes)-1):
-            ax, ay = slots[index]
-            bx, by = slots[index+1]
-            if ax == bx:
-                path = f"M{ax+157} {ay+118}V{by}"
-            elif ax < bx:
-                path = f"M{ax+316} {ay+59}H{bx}"
-            else:
-                path = f"M{ax} {ay+59}H{bx+316}"
-            parts.append(f'<path d="{path}" fill="none" stroke="#527386" stroke-width="2" marker-end="url(#arrow)"/>')
-    for index, (name, caption, *icon) in enumerate(nodes):
-        x, y = slots[index]
-        parts.append(f'<rect x="{x}" y="{y}" width="316" height="118" rx="10" fill="white" stroke="#a7bac8"/>')
-        xpos = x+20
-        if icon:
-            asset = ROOT / "assets" / "aws" / f"{icon[0]}.svg"
-            encoded = b64encode(asset.read_bytes()).decode()
-            parts.append(f'<image x="{x+20}" y="{y+33}" width="45" height="45" href="data:image/svg+xml;base64,{encoded}"/>')
-            xpos = x+80
-        parts.append(f'<text x="{xpos}" y="{y+44}" fill="#12283d" font-family="Arial,sans-serif" font-size="19" font-weight="700">{escape(name)}</text>')
-        for offset,line in enumerate(caption.split("|")):
-            parts.append(f'<text x="{xpos}" y="{y+72+offset*20}" fill="#3f5c72" font-family="Arial,sans-serif" font-size="13">{escape(line)}</text>')
-    return "\n".join(parts+["</svg>",""])
+def symbols():
+    """Keep the exact vector artwork used by the checked-in diagrams."""
+    library = {}
+    for file in sorted(FOLDER.glob("*.svg")):
+        for key, body in re.findall(r'<symbol id="icon-([\w-]+)"(.*?)</symbol>', file.read_text(encoding="utf-8"), re.DOTALL):
+            library[key] = f'<symbol id="icon-{key}"{body}</symbol>'
+    return library
+
+
+def text(x, y, value, size=18, bold=False, color="#232F3E", anchor="middle"):
+    return (f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" '
+            f'font-weight="{700 if bold else 400}" fill="{color}">{html.escape(value)}</text>')
+
+
+def diagram(title, description, height, content, icons, library):
+    definitions = "\n".join(library[key] for key in sorted(set(icons)))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="{height}" viewBox="0 0 1280 {height}" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">{html.escape(title)}</title>
+<desc id="desc">{html.escape(description)}</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0 L10 5 L0 10 L2.5 5Z" fill="#364A5B"/></marker>
+{definitions}
+</defs>
+<rect width="1280" height="{height}" fill="white"/>
+{text(32, 49, title, 32, True, anchor="start")}
+{text(1246, 47, PROJECT, 18, True, "#116B9E", "end")}
+{chr(10).join(content)}
+</svg>
+"""
+
+
+def arrow(route, dashed=False):
+    style = ' stroke-dasharray="8 5"' if dashed else ""
+    return f'<path d="{route}" fill="none" stroke="#364A5B" stroke-width="2.3"{style} marker-end="url(#arrow)"/>'
+
+
+def icon(key, x, y, size=60):
+    return (f'<use data-service="{key}" xlink:href="#icon-{key}" x="{x-size//2}" '
+            f'y="{y-size//2}" width="{size}" height="{size}"/>')
+
+
+def boundary(x, y, width, height, label, primary=False):
+    stroke = "#116B9E" if primary else "#62788A"
+    background = "#F2F8FC" if primary else "#FAFBFC"
+    return (f'<rect x="{x}" y="{y}" width="{width}" height="{height}" fill="{background}" '
+            f'stroke="{stroke}" stroke-width="1.6"/>\n'
+            + text(x+20, y+33, label, 20, True, stroke, "start"))
+
+
+def caption(value, length):
+    return [line for part in value.split("|") for line in textwrap.wrap(part.strip(), length)]
+
+
+def write(key, svg, mermaid):
+    (FOLDER / f"{key}.svg").write_bytes(svg.encode())
+    (FOLDER / f"{key}.mmd").write_bytes(("\n".join(mermaid) + "\n").encode())
+
+PROJECT = "Amazon ECS  /  Reference design"
 
 
 def main():
-    for key,(title,*nodes) in json.loads((DIAGRAMS/"source.json").read_bytes()).items():
-        (DIAGRAMS/f"{key}.svg").write_bytes(layout(title,nodes).encode())
-        mmd=["flowchart LR"]
-        for index,(name,caption,*_) in enumerate(nodes):
-            detail=escape(caption).replace("|","<br/>")
-            mmd.append(f'    n{index}["{escape(name)}<br/>{detail}"]')
-            if index and key != "high-level":
-                mmd.append(f"    n{index-1} --> n{index}")
-        if key == "high-level":
-            mmd += ["    n0 --> n2", "    n1 -. approved deployment .-> n3", "    n2 --> n3", "    n3 --> n4"]
-        (DIAGRAMS/f"{key}.mmd").write_bytes(("\n".join(mmd)+"\n").encode())
+    library = symbols()
+    for key, spec in json.loads((FOLDER / "source.json").read_bytes()).items():
+        nodes = spec["nodes"]
+        parts = [boundary(28, 84, 1224, 325, spec["scope"], True)]
+        mermaid = ["flowchart LR"]
+        step = 1224 // len(nodes)
+        xs = [28 + step//2 + i*step for i in range(len(nodes))]
+        icons, labels = [], []
+        for i, (name, summary, symbol) in enumerate(nodes):
+            icons.append(symbol)
+            labels.append(name)
+            parts.append(icon(symbol, xs[i], 205, 68))
+            for j, line in enumerate(caption(name, 20)):
+                parts.append(text(xs[i], 277 + 24*j, line, 20, True))
+            for j, line in enumerate(caption(summary, 24)):
+                parts.append(text(xs[i], 333 + 23*j, line, 17, color="#40586A"))
+            detail = html.escape(summary).replace("|", "<br/>")
+            mermaid.append(f'    n{i}["{html.escape(name)}<br/>{detail}"]')
+        for a, b, optional in spec["edges"]:
+            if b == a+1:
+                route = f"M{xs[a]+48} 205 H{xs[b]-48}"
+            else:
+                y = 151 - 18*(b-a-2) - 17*a
+                route = f"M{xs[a]+22} 164 V{y} H{xs[b]} V166"
+            parts.append(arrow(route, optional))
+            connector = "-.->" if optional else "-->"
+            mermaid.append(f"    n{a} {connector} n{b}")
+        parts.append(text(36, 455, spec["note"], 19, color="#40586A", anchor="start"))
+        write(key, diagram(spec["title"], ". ".join(labels), 488, parts, icons, library), mermaid)
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

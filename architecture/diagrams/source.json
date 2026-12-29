@@ -1,296 +1,584 @@
 {
-  "high-level": [
-    "High-level AWS architecture",
-    [
-      "Clients and operators",
-      "Route 53 resolves DNS|HTTPS reaches the ALB"
+  "high-level": {
+    "title": "High-level AWS architecture",
+    "nodes": [
+      [
+        "Clients and operators",
+        "Route 53 resolves DNS|HTTPS reaches the ALB",
+        "client"
+      ],
+      [
+        "GitHub Actions",
+        "Checks and protected review|OIDC into buyer AWS",
+        "git"
+      ],
+      [
+        "AWS workload",
+        "Public or internal ALB|Optional WAF association",
+        "alb"
+      ],
+      [
+        "Private Fargate",
+        "Service tasks in distinct AZs|ECR immutable image",
+        "fg"
+      ],
+      [
+        "Data and operations",
+        "Optional RDS / EFS|CloudWatch metrics and logs",
+        "cw"
+      ]
     ],
-    [
-      "GitHub Actions",
-      "Checks and protected review|OIDC into buyer AWS",
-      "iam"
-    ],
-    [
-      "AWS workload",
-      "Public or internal ALB|Optional WAF association",
-      "elb"
-    ],
-    [
-      "Private Fargate",
-      "Service tasks in distinct AZs|ECR immutable image",
-      "ecs"
-    ],
-    [
-      "Data and operations",
-      "Optional RDS / EFS|CloudWatch metrics and logs",
-      "cloudwatch"
+    "scope": "Traffic and release paths",
+    "note": "The dashed path requires a trusted GitHub subject and an approved change.",
+    "edges": [
+      [
+        0,
+        2,
+        false
+      ],
+      [
+        1,
+        3,
+        true
+      ],
+      [
+        2,
+        3,
+        false
+      ],
+      [
+        3,
+        4,
+        false
+      ]
     ]
-  ],
-  "multi-az": [
-    "Multi-AZ network",
-    [
-      "Regional VPC",
-      "Private DNS, IPv4 CIDR",
-      "vpc"
+  },
+  "multi-az": {
+    "title": "Multi-AZ network",
+    "nodes": [
+      [
+        "Regional VPC",
+        "Private DNS, IPv4 CIDR",
+        "vnet"
+      ],
+      [
+        "Public edge",
+        "ALB and zonal NAT when enabled",
+        "alb"
+      ],
+      [
+        "Private application",
+        "ECS tasks without public IPs",
+        "fg"
+      ],
+      [
+        "Isolated data",
+        "Database and EFS subnets",
+        "rds"
+      ],
+      [
+        "Ownership boundary",
+        "Customer network IDs supported",
+        "key"
+      ]
     ],
-    [
-      "Public edge",
-      "ALB and zonal NAT when enabled",
-      "elb"
-    ],
-    [
-      "Private application",
-      "ECS tasks without public IPs",
-      "ecs"
-    ],
-    [
-      "Isolated data",
-      "Database and EFS subnets"
-    ],
-    [
-      "Ownership boundary",
-      "Customer network IDs supported"
+    "scope": "Network tiers across two Availability Zones",
+    "note": "Each tier has a different routing policy. Existing networks remain under customer control.",
+    "edges": [
+      [
+        0,
+        1,
+        false
+      ],
+      [
+        0,
+        2,
+        false
+      ],
+      [
+        0,
+        3,
+        false
+      ]
     ]
-  ],
-  "ecs-runtime": [
-    "ECS runtime",
-    [
-      "Release",
-      "ECR image pinned by digest",
-      "ecr"
+  },
+  "ecs-runtime": {
+    "title": "ECS runtime",
+    "nodes": [
+      [
+        "Release",
+        "ECR image pinned by digest",
+        "ecr"
+      ],
+      [
+        "Service",
+        "Rolling updates and circuit breaker",
+        "ecs"
+      ],
+      [
+        "Task definition",
+        "Nonroot, read-only, separate roles",
+        "task"
+      ],
+      [
+        "Health",
+        "Task checks and optional ALB IP targets",
+        "alb"
+      ],
+      [
+        "Operations",
+        "CloudWatch alarms, logs and metrics",
+        "cw"
+      ]
     ],
-    [
-      "Service",
-      "Rolling updates and circuit breaker",
-      "ecs"
-    ],
-    [
-      "Task definition",
-      "Nonroot, read-only, separate roles",
-      "iam"
-    ],
-    [
-      "Health",
-      "Task checks and optional ALB IP targets",
-      "elb"
-    ],
-    [
-      "Operations",
-      "CloudWatch alarms, logs and metrics",
-      "cloudwatch"
+    "scope": "Rolling replacement",
+    "note": "The task definition fixes the image digest and runtime controls. Check target health before promotion.",
+    "edges": [
+      [
+        0,
+        1,
+        false
+      ],
+      [
+        1,
+        2,
+        false
+      ],
+      [
+        2,
+        3,
+        false
+      ],
+      [
+        3,
+        4,
+        false
+      ]
     ]
-  ],
-  "multi-service": [
-    "Multi-service routing",
-    [
-      "Shared ALB",
-      "Host or path conditions|Explicit priority",
-      "elb"
+  },
+  "multi-service": {
+    "title": "Multi-service routing",
+    "nodes": [
+      [
+        "Shared ALB",
+        "Host or path conditions|Explicit priority",
+        "alb"
+      ],
+      [
+        "API service",
+        "Separate target group|Independent scaling",
+        "fg"
+      ],
+      [
+        "Frontend",
+        "Separate task definition|Separate target group",
+        "fg"
+      ],
+      [
+        "Worker",
+        "No target group or public listener",
+        "task"
+      ],
+      [
+        "Optional discovery",
+        "Service Connect for approved egress",
+        "map"
+      ]
     ],
-    [
-      "API service",
-      "Separate target group|Independent scaling"
-    ],
-    [
-      "Frontend",
-      "Separate task definition|Separate target group"
-    ],
-    [
-      "Worker",
-      "No target group or public listener"
-    ],
-    [
-      "Optional discovery",
-      "Service Connect for approved egress"
+    "scope": "Request routing and service discovery",
+    "note": "The worker has no ALB listener. The dashed path shows optional service discovery.",
+    "edges": [
+      [
+        0,
+        1,
+        false
+      ],
+      [
+        0,
+        2,
+        false
+      ],
+      [
+        3,
+        4,
+        true
+      ]
     ]
-  ],
-  "iam-oidc": [
-    "IAM and OIDC",
-    [
-      "Approved GitHub subject",
-      "Trusted branch or protected environment"
+  },
+  "iam-oidc": {
+    "title": "IAM and OIDC",
+    "nodes": [
+      [
+        "Approved GitHub subject",
+        "Trusted branch or protected environment",
+        "git"
+      ],
+      [
+        "IAM OIDC",
+        "Exact repository and audience",
+        "iam"
+      ],
+      [
+        "Plan / Deploy / Build",
+        "Three roles and scoped policies",
+        "role"
+      ],
+      [
+        "Task execution",
+        "Image pulls, logs and secret references",
+        "role"
+      ],
+      [
+        "Task role",
+        "Application identity and optional EFS",
+        "role"
+      ]
     ],
-    [
-      "IAM OIDC",
-      "Exact repository and audience",
-      "iam"
-    ],
-    [
-      "Plan / Deploy / Build",
-      "Three roles and scoped policies"
-    ],
-    [
-      "Task execution",
-      "Image pulls, logs and secret references"
-    ],
-    [
-      "Task role",
-      "Application identity and optional EFS"
+    "scope": "Federation and runtime identities",
+    "note": "GitHub roles manage delivery. Execution and application roles belong to tasks and have separate permissions.",
+    "edges": [
+      [
+        0,
+        1,
+        false
+      ],
+      [
+        1,
+        2,
+        false
+      ]
     ]
-  ],
-  "private-connectivity": [
-    "Private connectivity",
-    [
-      "Task ENI",
-      "No public IP",
-      "ecs"
+  },
+  "private-connectivity": {
+    "title": "Private connectivity",
+    "nodes": [
+      [
+        "Task ENI",
+        "No public IP",
+        "eni"
+      ],
+      [
+        "Interface endpoints",
+        "ECR API, ECR DKR, Logs, Secrets Manager",
+        "ep"
+      ],
+      [
+        "S3 gateway",
+        "Private ECR image layers",
+        "s3"
+      ],
+      [
+        "Zonal NAT",
+        "Optional external registry egress",
+        "nat"
+      ],
+      [
+        "Customer connectivity",
+        "Existing subnets and verified egress",
+        "vnet"
+      ]
     ],
-    [
-      "Interface endpoints",
-      "ECR API, ECR DKR, Logs, Secrets Manager"
-    ],
-    [
-      "S3 gateway",
-      "Private ECR image layers",
-      "s3"
-    ],
-    [
-      "Zonal NAT",
-      "Optional external registry egress"
-    ],
-    [
-      "Customer connectivity",
-      "Existing subnets and verified egress"
+    "scope": "Private task egress",
+    "note": "The dashed route is optional. Verify DNS, endpoint policies and egress when adopting an existing network.",
+    "edges": [
+      [
+        0,
+        1,
+        false
+      ],
+      [
+        0,
+        2,
+        false
+      ],
+      [
+        0,
+        3,
+        true
+      ]
     ]
-  ],
-  "terraform-stacks": [
-    "Terraform stack contracts",
-    [
-      "Bootstrap",
-      "Versioned S3, KMS, TLS and locking",
-      "s3"
+  },
+  "terraform-stacks": {
+    "title": "Terraform stack contracts",
+    "nodes": [
+      [
+        "Bootstrap",
+        "Versioned S3, KMS, TLS and locking",
+        "s3"
+      ],
+      [
+        "Foundation",
+        "VPC, OIDC, cluster and registries",
+        "vnet"
+      ],
+      [
+        "Data",
+        "Optional persistence and AWS Backup",
+        "rds"
+      ],
+      [
+        "Runtime",
+        "Services, targets and autoscaling",
+        "ecs"
+      ]
     ],
-    [
-      "Foundation",
-      "VPC, OIDC, cluster and registries",
-      "vpc"
-    ],
-    [
-      "Data",
-      "Optional persistence and AWS Backup"
-    ],
-    [
-      "Runtime",
-      "Services, targets and autoscaling",
-      "ecs"
+    "scope": "State and stack dependencies",
+    "note": "The dashed paths apply only when persistent data services are enabled.",
+    "edges": [
+      [
+        0,
+        1,
+        false
+      ],
+      [
+        1,
+        2,
+        true
+      ],
+      [
+        1,
+        3,
+        false
+      ],
+      [
+        2,
+        3,
+        true
+      ]
     ]
-  ],
-  "deployment": [
-    "Reviewed delivery sequence",
-    [
-      "Bootstrap + Foundation",
-      "Choose account, region and stack"
+  },
+  "deployment": {
+    "title": "Reviewed delivery sequence",
+    "nodes": [
+      [
+        "Bootstrap + Foundation",
+        "Choose account, region and stack",
+        "vnet"
+      ],
+      [
+        "Build and security gates",
+        "Run a local image scan",
+        "scan"
+      ],
+      [
+        "ECR publication",
+        "Resolve immutable digest",
+        "ecr"
+      ],
+      [
+        "Plan and approval",
+        "Match exact saved digest",
+        "auth"
+      ],
+      [
+        "Apply and verify",
+        "Check ECS stability and record history",
+        "ecs"
+      ]
     ],
-    [
-      "Build and security gates",
-      "Run a local image scan"
-    ],
-    [
-      "ECR publication",
-      "Resolve immutable digest",
-      "ecr"
-    ],
-    [
-      "Plan and approval",
-      "Match exact saved digest"
-    ],
-    [
-      "Apply and verify",
-      "Check ECS stability and record history",
-      "ecs"
+    "scope": "Controlled rollout",
+    "note": "Review the plan against the exact image digest and account before applying it.",
+    "edges": [
+      [
+        0,
+        1,
+        false
+      ],
+      [
+        1,
+        2,
+        false
+      ],
+      [
+        2,
+        3,
+        false
+      ],
+      [
+        3,
+        4,
+        false
+      ]
     ]
-  ],
-  "rollback": [
-    "Application rollback",
-    [
-      "Recorded healthy releases",
-      "Select previous immutable digest"
+  },
+  "rollback": {
+    "title": "Application rollback",
+    "nodes": [
+      [
+        "Recorded healthy releases",
+        "Select previous immutable digest",
+        "log"
+      ],
+      [
+        "Generate new plan",
+        "Same account, region and environment",
+        "doc"
+      ],
+      [
+        "Approve digest",
+        "Reviewed plan with no destructive change",
+        "auth"
+      ],
+      [
+        "Verify primary service",
+        "Confirm rollout and expected image",
+        "ecs"
+      ]
     ],
-    [
-      "Generate new plan",
-      "Same account, region and environment"
-    ],
-    [
-      "Approve digest",
-      "Reviewed plan with no destructive change"
-    ],
-    [
-      "Verify primary service",
-      "Confirm rollout and expected image",
-      "ecs"
+    "scope": "Recovery from a failed application release",
+    "note": "Use a new plan for a known healthy image. Infrastructure and data recovery have separate procedures.",
+    "edges": [
+      [
+        0,
+        1,
+        false
+      ],
+      [
+        1,
+        2,
+        false
+      ],
+      [
+        2,
+        3,
+        false
+      ]
     ]
-  ],
-  "observability": [
-    "Observability",
-    [
-      "Application",
-      "Structured HTTP logs and health"
+  },
+  "observability": {
+    "title": "Observability",
+    "nodes": [
+      [
+        "Application",
+        "Structured HTTP logs and health",
+        "app"
+      ],
+      [
+        "CloudWatch Logs",
+        "KMS and selected retention",
+        "logs"
+      ],
+      [
+        "ECS metrics",
+        "CPU and memory alarms",
+        "metrics"
+      ],
+      [
+        "Optional ALB",
+        "Healthy target alarms",
+        "alb"
+      ],
+      [
+        "Operational response",
+        "Approved SNS actions and runbooks",
+        "sns"
+      ]
     ],
-    [
-      "CloudWatch Logs",
-      "KMS and selected retention",
-      "cloudwatch"
-    ],
-    [
-      "ECS metrics",
-      "CPU and memory alarms"
-    ],
-    [
-      "Optional ALB",
-      "Healthy target alarms",
-      "elb"
-    ],
-    [
-      "Operational response",
-      "Approved SNS actions and runbooks"
+    "scope": "Logs, metrics and response",
+    "note": "The dashed path applies to load-balanced services. A configured alarm still needs a delivery test.",
+    "edges": [
+      [
+        0,
+        1,
+        false
+      ],
+      [
+        2,
+        4,
+        false
+      ],
+      [
+        3,
+        4,
+        true
+      ]
     ]
-  ],
-  "installation": [
-    "Local installation",
-    [
-      "Package",
-      "Verify SHA-256, extract cleanly"
+  },
+  "installation": {
+    "title": "Local installation",
+    "nodes": [
+      [
+        "Package",
+        "Verify SHA-256, extract cleanly",
+        "pack"
+      ],
+      [
+        "Windows / Linux",
+        "Install hash-locked runtime",
+        "tools"
+      ],
+      [
+        "Configure",
+        "Select shared profile and YAML",
+        "json"
+      ],
+      [
+        "Preflight and validate",
+        "Check tools, mocks and policies",
+        "scan"
+      ],
+      [
+        "Release candidate",
+        "Generate reproducible ZIP",
+        "doc"
+      ]
     ],
-    [
-      "Windows / Linux",
-      "Install hash-locked runtime"
-    ],
-    [
-      "Configure",
-      "Select shared profile and YAML"
-    ],
-    [
-      "Preflight and validate",
-      "Check tools, mocks and policies"
-    ],
-    [
-      "Release candidate",
-      "Generate reproducible ZIP"
+    "scope": "Offline validation",
+    "note": "The install and preflight steps require no account credentials. Cloud operations require separate approval.",
+    "edges": [
+      [
+        0,
+        1,
+        false
+      ],
+      [
+        1,
+        2,
+        false
+      ],
+      [
+        2,
+        3,
+        false
+      ],
+      [
+        3,
+        4,
+        false
+      ]
     ]
-  ],
-  "portfolio-integration": [
-    "Portfolio integration",
-    [
-      "Standalone",
-      "Platform owns selected AWS resources"
+  },
+  "portfolio-integration": {
+    "title": "Portfolio integration",
+    "nodes": [
+      [
+        "Standalone",
+        "Platform owns selected AWS resources",
+        "app"
+      ],
+      [
+        "Existing AWS resources",
+        "Pass reviewed customer identifiers",
+        "key"
+      ],
+      [
+        "Secure Cloud Foundation",
+        "Map existing VPC and subnet outputs",
+        "vnet"
+      ],
+      [
+        "DevSecOps Platform",
+        "Consume ECR digest and promotion outputs",
+        "ecr"
+      ],
+      [
+        "Independent release",
+        "Own CLI, CI, templates and package",
+        "pack"
+      ]
     ],
-    [
-      "Existing AWS resources",
-      "Pass reviewed customer identifiers"
-    ],
-    [
-      "Secure Cloud Foundation",
-      "Map existing VPC and subnet outputs",
-      "vpc"
-    ],
-    [
-      "DevSecOps Platform",
-      "Consume ECR digest and promotion outputs",
-      "ecr"
-    ],
-    [
-      "Independent release",
-      "Own CLI, CI, templates and package"
-    ]
-  ]
+    "scope": "Independent integrations",
+    "note": "These are integration options. The platform can run without the other portfolio repositories.",
+    "edges": []
+  }
 }
