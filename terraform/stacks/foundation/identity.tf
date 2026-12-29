@@ -4,10 +4,12 @@ resource "aws_iam_openid_connect_provider" "github" {
   client_id_list = ["sts.amazonaws.com"]
 }
 locals {
+  # Newer repositories get immutable owner and repository IDs in the OIDC subject.
+  subject_prefix = var.github == null ? "" : (var.github.subject_prefix == "" ? "repo:${var.github.repository}" : var.github.subject_prefix)
   roles = var.github == null ? {} : {
-    plan   = "repo:${var.github.repository}:ref:refs/heads/${var.github.branch}"
-    deploy = "repo:${var.github.repository}:environment:${var.github.environment}"
-    build  = "repo:${var.github.repository}:environment:${var.github.environment}-publish"
+    plan   = "${local.subject_prefix}:ref:refs/heads/${var.github.branch}"
+    deploy = "${local.subject_prefix}:environment:${var.github.environment}"
+    build  = "${local.subject_prefix}:environment:${var.github.environment}-publish"
   }
 }
 resource "aws_iam_role" "github" {
@@ -19,6 +21,12 @@ resource "aws_iam_role" "github" {
     Principal = { Federated = var.github.existing_oidc_arn == "" ? aws_iam_openid_connect_provider.github[0].arn : var.github.existing_oidc_arn },
     Condition = { StringEquals = { "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com", "token.actions.githubusercontent.com:sub" = each.value } }
   }] })
+  lifecycle {
+    precondition {
+      condition     = replace(local.subject_prefix, "/@[0-9]+/", "") == "repo:${var.github.repository}"
+      error_message = "The subject prefix must belong to github.repository."
+    }
+  }
 }
 resource "aws_iam_role_policy_attachment" "platform" {
   for_each   = var.github == null ? {} : { plan = var.github.plan_policy_arn, deploy = var.github.deploy_policy_arn }

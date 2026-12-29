@@ -1,0 +1,19 @@
+# HTTPS and autoscaling, ready to review. Placeholder values: nothing here is a real account or certificate.
+# Replace them, set mode to "deployment" and follow docs/HTTPS-AND-LOAD-TEST.md.
+profile: professional
+mode: development
+network:
+  enable_public: true
+alb:
+  mode: public
+  certificate_arn: "arn:aws:acm:us-east-1:111122223333:certificate/00000000-0000-0000-0000-000000000000"
+  cidrs: ["203.0.113.10/32"]  # Only your own address during the test.
+  logging_bucket: "replace-with-your-log-bucket"
+  redirect_http: true
+services:
+  - name: api
+    desired: 2
+    critical: true
+    environment: {LOAD_TEST: "enabled"}  # Opens /work. Remove it after the test.
+    route: {priority: 10, hosts: [], paths: ["/*"]}
+    scaling: {minimum: 2, maximum: 6, cpu_target: 60}

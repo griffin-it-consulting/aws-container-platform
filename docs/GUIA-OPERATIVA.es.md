@@ -6,4 +6,4 @@ El archivo YAML controla servicios, rutas, escalamiento y recursos opcionales. U
 
 El despliegue futuro requiere autorización del dueño de la cuenta, credenciales temporales y revisión del hash exacto del plan. El orden es Bootstrap, Foundation, Data cuando corresponda y Runtime. Una reversión de aplicación prepara un nuevo plan para un digest previamente saludable. Las restauraciones de datos y de estado se revisan por separado.
 
-[Configuración](CONFIGURATION.md) · [Despliegue autorizado](DEPLOYMENT.md) · [Costos](../COST-ESTIMATION.md) · [Validación](../VALIDATION.md)
+[Configuración](CONFIGURATION.md) · [Despliegue autorizado](DEPLOYMENT.md) · [HTTPS y prueba de carga](HTTPS-Y-CARGA.es.md) · [Costos](../COST-ESTIMATION.md) · [Validación](../VALIDATION.md)

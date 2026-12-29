@@ -23,7 +23,8 @@ variable "enable_spot" { type = bool }
 variable "github" {
   type = object({
     repository        = string, branch = string, environment = string, boundary_arn = string,
-    existing_oidc_arn = string, plan_policy_arn = string, deploy_policy_arn = string
+    existing_oidc_arn = string, plan_policy_arn = string, deploy_policy_arn = string,
+    subject_prefix    = optional(string, "")
   })
   default = null
 }

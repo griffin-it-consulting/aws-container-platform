@@ -210,6 +210,9 @@
             },
             "deploy_policy_arn": {
               "type": "string"
+            },
+            "subject_prefix": {
+              "type": "string"
             }
           },
           "required": [

@@ -140,6 +140,9 @@ def check(cfg):
     if github:
         need(re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+",github["repository"]) and
              re.fullmatch(r"[A-Za-z0-9_./-]+",github["branch"]) and re.fullmatch(r"[A-Za-z0-9-]+",github["environment"]), "Invalid OIDC trust subject.")
+        prefix = github.get("subject_prefix", "")
+        need(not prefix or re.fullmatch(r"repo:[^@/]+@[0-9]+/[^@/]+@[0-9]+", prefix) and
+             re.sub(r"@[0-9]+","",prefix) == f"repo:{github['repository']}", "The OIDC subject prefix must be the value GitHub reports for this repository.")
         for k in ("boundary_arn","plan_policy_arn","deploy_policy_arn"):
             need(account and github[k].startswith(f"arn:aws:iam::{account}:policy/"), "OIDC roles need approved customer IAM policies.")
 

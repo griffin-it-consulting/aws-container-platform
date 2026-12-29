@@ -20,3 +20,39 @@ run "endpoints_only" {
     error_message = "Endpoint deployment and registry must be selected correctly."
   }
 }
+run "github_roles_trust_exact_subjects" {
+  command = plan
+  variables {
+    github = {
+      repository      = "example/platform", branch = "main", environment = "staging", boundary_arn = "arn:aws:iam::111122223333:policy/boundary", existing_oidc_arn = "",
+      plan_policy_arn = "arn:aws:iam::111122223333:policy/plan", deploy_policy_arn = "arn:aws:iam::111122223333:policy/deploy", subject_prefix = "repo:example@1234/platform@5678"
+    }
+  }
+  assert {
+    condition     = local.roles.deploy == "repo:example@1234/platform@5678:environment:staging" && local.roles.build == "repo:example@1234/platform@5678:environment:staging-publish"
+    error_message = "Roles must trust the immutable subject that GitHub issues."
+  }
+}
+run "older_repositories_keep_the_plain_subject" {
+  command = plan
+  variables {
+    github = {
+      repository      = "example/platform", branch = "main", environment = "staging", boundary_arn = "arn:aws:iam::111122223333:policy/boundary", existing_oidc_arn = "",
+      plan_policy_arn = "arn:aws:iam::111122223333:policy/plan", deploy_policy_arn = "arn:aws:iam::111122223333:policy/deploy"
+    }
+  }
+  assert {
+    condition     = local.roles.plan == "repo:example/platform:ref:refs/heads/main"
+    error_message = "Without a prefix the subject uses the repository name."
+  }
+}
+run "subject_from_another_repository_is_rejected" {
+  command = plan
+  variables {
+    github = {
+      repository      = "example/platform", branch = "main", environment = "staging", boundary_arn = "arn:aws:iam::111122223333:policy/boundary", existing_oidc_arn = "",
+      plan_policy_arn = "arn:aws:iam::111122223333:policy/plan", deploy_policy_arn = "arn:aws:iam::111122223333:policy/deploy", subject_prefix = "repo:intruder@1234/platform@5678"
+    }
+  }
+  expect_failures = [aws_iam_role.github]
+}
