@@ -1,9 +1,9 @@
 """Rebuild the SVG and Mermaid catalog using the embedded AWS symbols (offline)."""
 import html
 import json
-from pathlib import Path
 import re
 import textwrap
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "architecture" / "diagrams"
@@ -13,7 +13,7 @@ def symbols():
     """Keep the exact vector artwork used by the checked-in diagrams."""
     library = {}
     for file in sorted(FOLDER.glob("*.svg")):
-        for key, body in re.findall(r'<symbol id="icon-([\w-]+)"(.*?)</symbol>', file.read_text(encoding="utf-8"), re.S):
+        for key, body in re.findall(r'<symbol id="icon-([\w-]+)"(.*?)</symbol>', file.read_text(encoding="utf-8"), re.DOTALL):
             library[key] = f'<symbol id="icon-{key}"{body}</symbol>'
     return library
 
