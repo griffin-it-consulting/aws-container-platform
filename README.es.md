@@ -14,24 +14,11 @@
 
 ## Qué se desplegó y qué falta
 
-```mermaid
-flowchart LR
-    U["Cliente de<br/>prueba"] -->|HTTP, 2 direcciones| B["Balanceador"]
-    subgraph P[Subredes privadas]
-        T1["Fargate 1"]
-        T2["Fargate 2"]
-    end
-    B --> T1 & T2
-    E[("ECR, imagen<br/>por digest")] --> P
-    H["HTTPS con ACM"] -.-> B
-    A["Autoescalado<br/>de 2 a 6"] -.-> P
-    D[("RDS y EFS")] -.-> P
-    G["GitHub Actions<br/>con OIDC"] -.-> E
-    classDef propuesto stroke-dasharray: 5 5
-    class H,A,D,G propuesto
-```
+![Un Application Load Balancer dirige tráfico HTTP a dos tareas privadas de Fargate. La imagen de ECR se fija por digest. HTTPS y escalado son opcionales.](assets/architecture-es.svg)
 
-**Línea continua:** desplegado y probado el 26 de diciembre de 2026. **Línea punteada:** escrito en Terraform, sin desplegar.
+El diagrama muestra el diseño en dos zonas. La prueba confirmó dos destinos saludables. Falta medir la recuperación bajo carga.
+
+[Ampliar diagrama](assets/architecture-es.svg) · [Detalle técnico](architecture/diagrams/README.md) · [Implementación](terraform/stacks/runtime/main.tf) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
 <a id="probada-en-aws"></a>
 

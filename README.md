@@ -14,24 +14,11 @@
 
 ## What was deployed and what is missing
 
-```mermaid
-flowchart LR
-    U["Test client"] -->|HTTP, 2 addresses| B["Load balancer"]
-    subgraph P[Private subnets]
-        T1["Fargate 1"]
-        T2["Fargate 2"]
-    end
-    B --> T1 & T2
-    E[("ECR, image by<br/>digest")] --> P
-    H["HTTPS with ACM"] -.-> B
-    A["Autoscaling<br/>from 2 to 6"] -.-> P
-    D[("RDS and EFS")] -.-> P
-    G["GitHub Actions<br/>with OIDC"] -.-> E
-    classDef proposed stroke-dasharray: 5 5
-    class H,A,D,G proposed
-```
+![One Application Load Balancer routes HTTP to two private Fargate tasks. ECR supplies an image pinned by digest. HTTPS and scaling are separate options.](assets/architecture-en.svg)
 
-**Solid line:** deployed and tested on December 26, 2026. **Dashed line:** written in Terraform, not deployed.
+The diagram shows the two-zone design. The test confirmed two healthy targets. The next step is to measure recovery under load.
+
+[Open full size](assets/architecture-en.svg) · [Detailed views](architecture/diagrams/README.md) · [Implementation](terraform/stacks/runtime/main.tf) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
 <a id="tested-in-aws"></a>
 

@@ -87,7 +87,7 @@ Estas comprobaciones no despliegan recursos. La captura de CloudShell correspond
 
 ## Arquitectura
 
-![Ruta de la solicitud · demostración HTTP. Cliente de prueba → Application LB → ECS Fargate. Distribución de la imagen · por digest. Amazon ECR → Amazon ECS → Fargate.](../assets/architecture-es.svg)
+![Un Application Load Balancer dirige tráfico HTTP a dos tareas privadas de Fargate. La imagen de ECR se fija por digest. HTTPS y escalado son opcionales.](../assets/architecture-es.svg)
 
 **¿Qué demuestra una respuesta correcta?** El balanceador detectó dos destinos saludables. Las rutas de salud y disponibilidad devolvieron `200`. La prueba no midió la capacidad bajo carga.
 

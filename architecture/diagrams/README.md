@@ -1,6 +1,10 @@
 # Architecture diagrams
 
-Editable Mermaid and SVG files are generated from `source.json`. The README preview uses `high-level.png`. AWS service icons are from the [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) July 2026 kit used in the series.
+The [overview](../../README.md#architecture) distinguishes tested paths from pending integrations. This catalog covers the wider design, including optional components.
+
+Edit [source.json](source.json) and run `python scripts/generate_diagrams.py` from the repository root. The generator reuses the vector symbols in the checked-in SVGs. Keep those files in place. Export `high-level.svg` to `high-level.png` at 2400 pixels wide after changing the overview.
+
+Symbols from [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/), July 2026. These independent designs are maintained by Griffin IT Consulting.
 
 - High-level AWS architecture · [SVG](high-level.svg) · [Mermaid](high-level.mmd)
 - Multi-AZ network · [SVG](multi-az.svg) · [Mermaid](multi-az.mmd)

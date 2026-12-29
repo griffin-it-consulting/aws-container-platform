@@ -87,7 +87,7 @@ These checks deploy no resources. The CloudShell screenshot records a separate t
 
 ## Architecture
 
-![Request path · HTTP demo. Test client → Application LB → ECS Fargate. Image delivery · pinned digest. Amazon ECR → Amazon ECS → Fargate.](../assets/architecture-en.svg)
+![One Application Load Balancer routes HTTP to two private Fargate tasks. ECR supplies an image pinned by digest. HTTPS and scaling are separate options.](../assets/architecture-en.svg)
 
 **What does a healthy response establish?** The load balancer reported two healthy targets. Health and readiness returned `200`. Capacity under load remains unmeasured.
 
