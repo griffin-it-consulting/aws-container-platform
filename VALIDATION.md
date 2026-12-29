@@ -1,5 +1,19 @@
 # Validation
 
+## HTTPS, autoscaling and load preparation — 2026-12-29
+
+Local run on Windows, Python 3.10 and Terraform 1.17.1. No AWS session was used.
+
+| Check | Result |
+| --- | --- |
+| Python and HTTP | 21 tests passed |
+| Terraform with a simulated provider | 12 tests passed, including TLS policy, redirect, scaling limits and the OIDC subject |
+| Checkov 3.2.495 | No findings outside the six in the baseline |
+| Load on `/health`, 10 clients, 100 requests per second, 15 s | 1,495 requests, no errors, p95 22.4 ms |
+| Load on `/work?ms=20`, 10 clients, 10 s | 277 requests, no errors, p95 550.2 ms |
+
+The load numbers come from one laptop talking to itself. They show that the tool works, not what Fargate can handle. The first run found that the sample API refused connections with ten clients, because Python's default listen queue is 5. That is fixed and has its own test. The [AWS procedure](docs/HTTPS-AND-LOAD-TEST.md) is still pending.
+
 ## AWS test — 2026-12-26
 
 Commit `856134d` was deployed with Terraform from AWS CloudShell in the author's own account, in us-east-1, then tested and deleted the same day. The test covered the network and the sample service, in the HTTP demo mode and open to two addresses only. 50 resources were created and 50 deleted.
