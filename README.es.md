@@ -84,14 +84,14 @@ Código visible [solo para evaluación](LICENSE). No es una licencia de código 
 <p><strong>Emanuel G. Michea</strong><br>Ingeniero de nube</p>
 <table>
   <tr>
-    <td align="center" valign="top" width="33%">
-      <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/credentials/aws-developer-associate.png" width="54" height="54" alt=""><br>AWS Certified Developer<br>Associate</a>
+    <td align="center" valign="top" width="215">
+      <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/credentials/aws-developer-associate.png" width="54" height="54" alt=""><br><sub>AWS Certified<br>Developer Associate</sub></a>
     </td>
-    <td align="center" valign="top" width="33%">
-      <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/credentials/comptia-security-plus.png" width="54" height="54" alt=""><br>CompTIA<br>Security+ ce</a>
+    <td align="center" valign="top" width="215">
+      <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/credentials/comptia-security-plus.png" width="54" height="54" alt=""><br><sub>CompTIA<br>Security+ ce</sub></a>
     </td>
-    <td align="center" valign="top" width="33%">
-      <a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/credentials/amd-rocm-associate.png" width="54" height="54" alt=""><br>AMD ROCm<br>Certified Associate</a>
+    <td align="center" valign="top" width="215">
+      <a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/credentials/amd-rocm-associate.png" width="54" height="54" alt=""><br><sub>AMD ROCm<br>Certified Associate</sub></a>
     </td>
   </tr>
 </table>
