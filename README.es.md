@@ -1,4 +1,4 @@
-<img src="assets/banner.es.png" alt="Contenedores privados en ECS Fargate. Emanuel G. Michea, Cloud Engineer" width="100%">
+<img src="assets/banner.es.png" alt="Griffin IT Consulting™ · SERIE AWS 03 / 07 · Container Platform · Contenedores privados · ECS Fargate · ALB · ECR · Emanuel G. Michea" width="100%">
 
 # Contenedores privados en ECS Fargate con Terraform
 
