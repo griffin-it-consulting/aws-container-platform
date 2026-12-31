@@ -81,8 +81,19 @@ Checkov deja [6 hallazgos explicados](VALIDATION.md#remaining-checkov-findings).
 
 [Detalle técnico](docs/DETALLES.es.md) · [Decisiones de diseño](ARCHITECTURE-DECISIONS.md) · [Despliegue](docs/DEPLOYMENT.md) · [Operación](docs/OPERATIONS.md)
 
+Código visible [solo para evaluación](LICENSE). No es una licencia de código abierto.
+
 ---
 
-**Emanuel G. Michea** · Cloud Engineer · [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) · [Correo](mailto:emanuelgm1998@gmail.com)
-
-Código visible [solo para evaluación](LICENSE). No es una licencia de código abierto.
+<a name="credenciales"></a>
+<p>
+  <strong>Emanuel G. Michea</strong> &nbsp;·&nbsp; <sub>Cloud Engineer</sub><br>
+  <sub>
+    <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/credentials/aws-developer-associate.png" height="30" width="30" align="middle" alt="">&nbsp;AWS Certified Developer – Associate</a><br>
+    <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/credentials/comptia-security-plus.png" height="30" width="30" align="middle" alt="">&nbsp;CompTIA Security+ ce</a><br>
+    <a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/credentials/amd-rocm-associate.png" height="30" width="30" align="middle" alt="">&nbsp;AMD ROCm Certified Associate</a>
+  </sub>
+</p>
+<p>
+  <sub><a href="https://www.linkedin.com/in/emanuel-g-michea-b6b202449/"><img src="assets/credentials/linkedin.svg" height="22" width="22" align="middle" alt="">&nbsp;LinkedIn</a>&nbsp;&nbsp;&nbsp;<a href="mailto:emanuelgm1998@gmail.com"><img src="assets/credentials/email.svg" height="19" width="19" align="middle" alt="">&nbsp;Correo</a></sub>
+</p>
