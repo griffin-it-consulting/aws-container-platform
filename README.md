@@ -24,23 +24,17 @@ The diagram shows the two-zone design. The test confirmed two healthy targets. T
 
 ## Tested in AWS
 
-[![CloudShell shows two healthy targets and four HTTP responses after deployment](assets/evidence-1920/01-despliegue-y-pruebas.png)](assets/evidence-full-hd/01-despliegue-y-pruebas.png)
-
-[Full HD · 1920 × 1080](assets/evidence-full-hd/01-despliegue-y-pruebas.png) · [No margins](assets/evidence-1920/01-despliegue-y-pruebas.png) · [Original](assets/aws-test/01-despliegue-y-pruebas.png) · [4K](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+[![CloudShell shows two healthy targets and four HTTP responses after deployment](assets/aws-test-4k/01-despliegue-y-pruebas.png)](assets/aws-test-4k/01-despliegue-y-pruebas.png)
 
 <details>
-<summary>View all 6 screenshots and resolutions</summary>
+<summary>View all 6 screenshots · 4K</summary>
 
-The enlargements preserve the original content. The Full HD version adds margins to avoid cropping.
-
-| Screenshot | Full HD | No margins | Original | 4K |
-| --- | --- | --- | --- | --- |
-| 01 · Service availability | [Full HD](assets/evidence-full-hd/01-despliegue-y-pruebas.png) | [1920 × 1111](assets/evidence-1920/01-despliegue-y-pruebas.png) | [Original](assets/aws-test/01-despliegue-y-pruebas.png) | [4K](assets/aws-test-4k/01-despliegue-y-pruebas.png) |
-| 02 · Running tasks | [Full HD](assets/evidence-full-hd/03-tareas-saludables.png) | [1920 × 1111](assets/evidence-1920/03-tareas-saludables.png) | [Original](assets/aws-test/03-tareas-saludables.png) | [4K](assets/aws-test-4k/03-tareas-saludables.png) |
-| 03 · Service traffic entry point | [Full HD](assets/evidence-full-hd/04-balanceador.png) | [1920 × 1111](assets/evidence-1920/04-balanceador.png) | [Original](assets/aws-test/04-balanceador.png) | [4K](assets/aws-test-4k/04-balanceador.png) |
-| 04 · Running service | [Full HD](assets/evidence-full-hd/02-servicio-ecs.png) | [1920 × 1111](assets/evidence-1920/02-servicio-ecs.png) | [Original](assets/aws-test/02-servicio-ecs.png) | [4K](assets/aws-test-4k/02-servicio-ecs.png) |
-| 05 · Container registry | [Full HD](assets/evidence-full-hd/05-registro-ecr.png) | [1920 × 1111](assets/evidence-1920/05-registro-ecr.png) | [Original](assets/aws-test/05-registro-ecr.png) | [4K](assets/aws-test-4k/05-registro-ecr.png) |
-| 06 · Cleanup and verification | [Full HD](assets/evidence-full-hd/06-eliminado-y-comprobado.png) | [1920 × 1111](assets/evidence-1920/06-eliminado-y-comprobado.png) | [Original](assets/aws-test/06-eliminado-y-comprobado.png) | [4K](assets/aws-test-4k/06-eliminado-y-comprobado.png) |
+1. [Service availability](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+2. [Running tasks](assets/aws-test-4k/03-tareas-saludables.png)
+3. [Service traffic entry point](assets/aws-test-4k/04-balanceador.png)
+4. [Running service](assets/aws-test-4k/02-servicio-ecs.png)
+5. [Container registry](assets/aws-test-4k/05-registro-ecr.png)
+6. [Cleanup and verification](assets/aws-test-4k/06-eliminado-y-comprobado.png)
 
 [Test archive](docs/DETAILS.md#aws-4k)
 

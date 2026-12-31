@@ -24,23 +24,17 @@ El diagrama muestra el diseño en dos zonas. La prueba confirmó dos destinos sa
 
 ## Probada en AWS
 
-[![CloudShell muestra dos destinos sanos y cuatro respuestas HTTP después del despliegue](assets/evidence-1920/01-despliegue-y-pruebas.png)](assets/evidence-full-hd/01-despliegue-y-pruebas.png)
-
-[Full HD · 1920 × 1080](assets/evidence-full-hd/01-despliegue-y-pruebas.png) · [Sin márgenes](assets/evidence-1920/01-despliegue-y-pruebas.png) · [Original](assets/aws-test/01-despliegue-y-pruebas.png) · [4K](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+[![CloudShell muestra dos destinos sanos y cuatro respuestas HTTP después del despliegue](assets/aws-test-4k/01-despliegue-y-pruebas.png)](assets/aws-test-4k/01-despliegue-y-pruebas.png)
 
 <details>
-<summary>Ver las 6 capturas y sus resoluciones</summary>
+<summary>Ver las 6 capturas · 4K</summary>
 
-Las ampliaciones conservan el contenido original. La versión Full HD añade márgenes para evitar recortes.
-
-| Captura | Full HD | Sin márgenes | Original | 4K |
-| --- | --- | --- | --- | --- |
-| 01 · Disponibilidad del servicio | [Full HD](assets/evidence-full-hd/01-despliegue-y-pruebas.png) | [1920 × 1111](assets/evidence-1920/01-despliegue-y-pruebas.png) | [Original](assets/aws-test/01-despliegue-y-pruebas.png) | [4K](assets/aws-test-4k/01-despliegue-y-pruebas.png) |
-| 02 · Tareas en ejecución | [Full HD](assets/evidence-full-hd/03-tareas-saludables.png) | [1920 × 1111](assets/evidence-1920/03-tareas-saludables.png) | [Original](assets/aws-test/03-tareas-saludables.png) | [4K](assets/aws-test-4k/03-tareas-saludables.png) |
-| 03 · Entrada de tráfico al servicio | [Full HD](assets/evidence-full-hd/04-balanceador.png) | [1920 × 1111](assets/evidence-1920/04-balanceador.png) | [Original](assets/aws-test/04-balanceador.png) | [4K](assets/aws-test-4k/04-balanceador.png) |
-| 04 · Servicio en ejecución | [Full HD](assets/evidence-full-hd/02-servicio-ecs.png) | [1920 × 1111](assets/evidence-1920/02-servicio-ecs.png) | [Original](assets/aws-test/02-servicio-ecs.png) | [4K](assets/aws-test-4k/02-servicio-ecs.png) |
-| 05 · Registro de contenedores | [Full HD](assets/evidence-full-hd/05-registro-ecr.png) | [1920 × 1111](assets/evidence-1920/05-registro-ecr.png) | [Original](assets/aws-test/05-registro-ecr.png) | [4K](assets/aws-test-4k/05-registro-ecr.png) |
-| 06 · Eliminación y comprobación final | [Full HD](assets/evidence-full-hd/06-eliminado-y-comprobado.png) | [1920 × 1111](assets/evidence-1920/06-eliminado-y-comprobado.png) | [Original](assets/aws-test/06-eliminado-y-comprobado.png) | [4K](assets/aws-test-4k/06-eliminado-y-comprobado.png) |
+1. [Disponibilidad del servicio](assets/aws-test-4k/01-despliegue-y-pruebas.png)
+2. [Tareas en ejecución](assets/aws-test-4k/03-tareas-saludables.png)
+3. [Entrada de tráfico al servicio](assets/aws-test-4k/04-balanceador.png)
+4. [Servicio en ejecución](assets/aws-test-4k/02-servicio-ecs.png)
+5. [Registro de contenedores](assets/aws-test-4k/05-registro-ecr.png)
+6. [Eliminación y comprobación final](assets/aws-test-4k/06-eliminado-y-comprobado.png)
 
 [Archivo de pruebas](docs/DETALLES.es.md#aws-4k)
 
