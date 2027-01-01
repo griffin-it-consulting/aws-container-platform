@@ -16,7 +16,9 @@
 
 ![Un Application Load Balancer dirige tráfico HTTP a dos tareas privadas de Fargate. La imagen de ECR se fija por digest. HTTPS y escalado son opcionales.](assets/architecture-es.svg)
 
-El diagrama muestra el diseño en dos zonas. La prueba confirmó dos destinos saludables. Falta medir la recuperación bajo carga.
+**Capacidad y resiliencia.** El balanceador distribuye las solicitudes entre tareas privadas de Fargate en dos zonas de disponibilidad. Ambos destinos superaron las comprobaciones HTTP. Queda por medir si una sola tarea puede sostener toda la carga mientras ECS reemplaza la otra.
+
+**Criterios de aceptación.** La [política de escalado](examples/https-autoscaling/platform.yaml) fija un objetivo de CPU promedio del 60 %. En la [prueba de carga prevista en AWS](docs/HTTPS-Y-CARGA.es.md), el servicio debe superar las dos tareas sin exceder seis, mantener los errores en un 1 % o menos durante el aumento de capacidad y volver a dos tareas al bajar la carga.
 
 [Ampliar diagrama](assets/architecture-es.svg) · [Detalle técnico](architecture/diagrams/README.md) · [Implementación](terraform/stacks/runtime/main.tf) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 

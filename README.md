@@ -16,7 +16,9 @@
 
 ![One Application Load Balancer routes HTTP to two private Fargate tasks. ECR supplies an image pinned by digest. HTTPS and scaling are separate options.](assets/architecture-en.svg)
 
-The diagram shows the two-zone design. The test confirmed two healthy targets. The next step is to measure recovery under load.
+**Capacity and resilience.** The load balancer routes requests to private Fargate tasks across two Availability Zones. Both targets passed the HTTP health checks. Whether one task can carry the full workload while ECS replaces the other remains open.
+
+**Acceptance criteria.** The [scaling policy](examples/https-autoscaling/platform.yaml) targets 60% average CPU. In the proposed [AWS load test](docs/HTTPS-AND-LOAD-TEST.md), the service must scale above two tasks without exceeding six, keep errors at or below 1% during scale-out and return to two tasks after the load subsides.
 
 [Open full size](assets/architecture-en.svg) · [Detailed views](architecture/diagrams/README.md) · [Implementation](terraform/stacks/runtime/main.tf) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
