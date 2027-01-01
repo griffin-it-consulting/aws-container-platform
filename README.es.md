@@ -82,19 +82,18 @@ Código visible [solo para evaluación](LICENSE). No es una licencia de código 
 ---
 
 <a name="credenciales"></a>
-<div align="center">
-<p><sub><strong>Emanuel G. Michea</strong> &nbsp;·&nbsp; Ingeniero de nube</sub></p>
-<p>
-  <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543" title="AWS Certified Developer – Associate"><img src="assets/credentials/aws-developer-associate.png" width="32" align="absmiddle" alt="AWS Certified Developer – Associate"></a>
-  &nbsp;
-  <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce" title="CompTIA Security+ ce"><img src="assets/credentials/comptia-security-plus.png" width="32" align="absmiddle" alt="CompTIA Security+ ce"></a>
-  &nbsp;
-  <a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6" title="AMD ROCm Certified Associate"><img src="assets/credentials/amd-rocm-associate.png" width="32" align="absmiddle" alt="AMD ROCm Certified Associate"></a>
-  &nbsp;
-  ·
-  &nbsp;
-  <a href="https://www.linkedin.com/in/emanuel-g-michea-b6b202449/" title="LinkedIn"><img src="assets/credentials/linkedin.svg" width="18" align="absmiddle" alt="LinkedIn"></a>
-  &nbsp;
-  <a href="mailto:emanuelgm1998@gmail.com" title="Correo"><img src="assets/credentials/email.svg" width="16" align="absmiddle" alt="Correo"></a>
+<p align="center"><strong>Emanuel G. Michea</strong> &nbsp;·&nbsp; Ingeniero de nube</p>
+
+<p align="center">
+  <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543" title="AWS Certified Developer – Associate"><img src="assets/credentials/aws-developer-associate.png" width="46" align="middle" alt="AWS Certified Developer – Associate"></a>
+  &nbsp;&nbsp;
+  <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce" title="CompTIA Security+ ce"><img src="assets/credentials/comptia-security-plus.png" width="51" align="middle" alt="CompTIA Security+ ce"></a>
+  &nbsp;&nbsp;
+  <a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6" title="AMD ROCm Certified Associate"><img src="assets/credentials/amd-rocm-associate.png" width="44" align="middle" alt="AMD ROCm Certified Associate"></a>
 </p>
-</div>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/emanuel-g-michea-b6b202449/" title="LinkedIn"><img src="assets/credentials/linkedin.svg" width="20" align="absmiddle" alt="">&nbsp;LinkedIn</a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="mailto:emanuelgm1998@gmail.com" title="Correo"><img src="assets/credentials/email.svg" width="20" align="absmiddle" alt="">&nbsp;Correo</a>
+</p>
